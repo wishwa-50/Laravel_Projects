@@ -1,0 +1,120 @@
+/* Modern Layered Toast Design */
+
+/* Override SweetAlert2 Popup */
+.colored-toast.swal2-icon-success {
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.2) !important;
+}
+.colored-toast.swal2-icon-error {
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.2) !important;
+}
+
+div:where(.swal2-container) .swal2-popup.colored-toast {
+  grid-column: 1/4 !important;
+  padding: 0.75rem 1rem !important;
+  background: rgba(255, 255, 255, 0.95) !important; /* Fallback */
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 320px !important;
+  max-width: 450px !important;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Dark Mode Support */
+[data-bs-theme="dark"] div:where(.swal2-container) .swal2-popup.colored-toast {
+  background: rgba(30, 32, 40, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Title Styling */
+div:where(.swal2-container) .colored-toast .swal2-title {
+  color: #334155 !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif !important;
+  text-align: left !important;
+  margin: 0 !important;
+  padding-left: 0.75rem !important;
+  flex-grow: 1;
+}
+
+[data-bs-theme="dark"] div:where(.swal2-container) .colored-toast .swal2-title {
+  color: #e2e8f0 !important;
+}
+
+/* Icon Resizing */
+div:where(.swal2-icon) {
+  width: 2.5em !important;
+  height: 2.5em !important;
+  margin: 0 !important;
+  border-width: 2px !important;
+  transform: scale(0.8);
+}
+div:where(.swal2-container) .swal2-html-container {
+  margin: 0 0.5rem 0 0.5rem !important;
+}
+
+/* Left Border Accents based on injected classes */
+.toast-border-success {
+  border-left: 4px solid #10b981 !important;
+}
+.toast-border-error {
+  border-left: 4px solid #ef4444 !important;
+}
+.toast-border-warning {
+  border-left: 4px solid #f59e0b !important;
+}
+.toast-border-info {
+  border-left: 4px solid #3b82f6 !important;
+}
+
+/* Custom Icon Colors (Optional override if default isn't enough) */
+.swal2-icon.swal2-success {
+  border-color: #10b981 !important;
+  color: #10b981 !important;
+}
+.swal2-icon.swal2-success [class^="swal2-success-line"] {
+  background-color: #10b981 !important;
+}
+.swal2-icon.swal2-success .swal2-success-ring {
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+.swal2-icon.swal2-error {
+  border-color: #ef4444 !important;
+  color: #ef4444 !important;
+}
+.swal2-icon.swal2-error [class^="swal2-x-mark-line"] {
+  background-color: #ef4444 !important;
+}
+
+/* Progress Bar */
+div:where(.swal2-container) .swal2-timer-progress-bar {
+  height: 3px !important;
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+html[data-bs-theme="dark"]
+  div:where(.swal2-container)
+  .swal2-timer-progress-bar {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Specific Progress Bar Colors via parent class */
+.toast-border-success .swal2-timer-progress-bar {
+  background: #10b981 !important;
+}
+.toast-border-error .swal2-timer-progress-bar {
+  background: #ef4444 !important;
+}
+.toast-border-warning .swal2-timer-progress-bar {
+  background: #f59e0b !important;
+}

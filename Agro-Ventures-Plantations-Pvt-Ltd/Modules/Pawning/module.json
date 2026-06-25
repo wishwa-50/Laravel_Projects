@@ -1,0 +1,11 @@
+{
+    "name": "Pawning",
+    "alias": "pawning",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Pawning\\app\\Providers\\PawningServiceProvider"
+    ],
+    "files": []
+}

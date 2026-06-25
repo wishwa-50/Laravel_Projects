@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('leasing_yard_tools_check_lists', function (Blueprint $table) {
+            $table->id();
+            $table->boolean('jacks_handles')->default(0);
+            $table->string('jacks_handles_remark')->nullable();
+            $table->boolean('wheel_brush')->default(0);
+            $table->string('wheel_brush_remark')->nullable();
+            $table->boolean('screwdrivers')->default(0);
+            $table->string('screwdrivers_remark')->nullable();
+            $table->boolean('plug_box_spanner')->default(0);
+            $table->string('plug_box_spanner_remark')->nullable();
+            $table->boolean('mifters')->default(0);
+            $table->string('mifters_remark')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('leasing_yard_tools_check_lists');
+    }
+};

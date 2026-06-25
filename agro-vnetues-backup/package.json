@@ -1,0 +1,30 @@
+{
+    "private": true,
+    "name": "velzon",
+    "version": "2.4.0",
+    "author": "Themesbrand",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build"
+    },
+    "devDependencies": {
+        "@popperjs/core": "^2.10.2",
+        "axios": "^1.6.5",
+        "bootstrap": "5.2.1",
+        "browser-sync": "^3.0.2",
+        "lodash": "^4.17.19",
+        "popper.js": "^1.12",
+        "postcss": "^8.3.5",
+        "postcss-import": "^14.0.1",
+        "resolve-url-loader": "^5.0.0",
+        "rtlcss": "^3.0.0",
+        "sass": "^1.32.11",
+        "sass-loader": "^11.0.1"
+    },
+    "dependencies": {
+        "laravel-vite-plugin": "^0.7.4",
+        "sweetalert2": "^11.6.13",
+        "vite": "^4.1.4",
+        "vite-plugin-static-copy": "^0.13.0"
+    }
+}

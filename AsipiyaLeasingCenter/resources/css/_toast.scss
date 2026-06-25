@@ -1,0 +1,238 @@
+/* toastify-js specific overrides for Sonner look */
+
+.toastify.sonner-toast {
+  background: #ffffff;
+  color: #1f2937;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.05); /* Subtle border */
+  border-radius: 8px; /* Slightly more squarish/modern than pill */
+  padding: 0; /* Let content handle padding */
+  max-width: 356px;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  display: flex;
+  align-items: center;
+  transform: translate3d(0, 0, 0); /* Force GPU */
+  cursor: default;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Elegant spring-like transition */
+}
+
+/* Dark mode support */
+[data-bs-theme="dark"] .toastify.sonner-toast {
+  background: #1e1e1e;
+  color: #ededed;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.sonner-toast-content {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  width: 100%;
+}
+
+.sonner-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.sonner-icon-wrapper svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Icon Colors */
+.sonner-icon-wrapper.success {
+  color: #10b981;
+}
+.sonner-icon-wrapper.error {
+  color: #ef4444;
+}
+.sonner-icon-wrapper.warning {
+  color: #f59e0b;
+}
+.sonner-icon-wrapper.info {
+  color: #3b82f6;
+}
+
+.sonner-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sonner-title {
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  line-height: 1.4;
+  color: inherit;
+}
+
+.sonner-description {
+  font-size: 0.8125rem; /* 13px */
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+[data-bs-theme="dark"] .sonner-description {
+  color: #a3a3a3;
+}
+
+/* Remove default toastify gradient */
+.toastify {
+  background: white; /* reset */
+}
+
+/* Animation override if needed, but Toastify default slide is okay. 
+   We can make it slide from top-right nicely. */
+
+/* -------------------------------------------------------------------------
+   UNTITLED UI MODAL STYLES (SweetAlert2 Overrides)
+   Applied via customClass: 'untitled-ui-modal', etc.
+-------------------------------------------------------------------------- */
+
+div:where(.swal2-container) .swal2-popup.untitled-ui-modal {
+  padding: 24px !important;
+  border-radius: 12px !important;
+  width: 400px !important;
+  max-width: 90vw !important;
+  box-shadow:
+    0 20px 24px -4px rgba(16, 24, 40, 0.08),
+    0 8px 8px -4px rgba(16, 24, 40, 0.03) !important;
+}
+
+/* Icon Wrapper - featured icon style */
+.untitled-ui-icon.swal2-icon {
+  width: 48px !important;
+  height: 48px !important;
+  margin: 0 auto 16px auto !important;
+  border: none !important;
+  border-radius: 28px !important; /* Circle inside circle illusion if simplified, else just circle bg */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #fef3f2; /* Default e.g. Error Light Red */
+  box-shadow: 0 0 0 8px #fef3f2; /* Outer ring illusion */
+}
+
+/* Reset inner icon lines styles if needed or rely on default text color */
+.untitled-ui-icon.swal2-icon-error {
+  color: #d92d20 !important;
+  background-color: #fef3f2 !important;
+  box-shadow: 0 0 0 8px #fef3f2 !important;
+}
+.untitled-ui-icon.swal2-icon-warning {
+  color: #dc6803 !important;
+  background-color: #fffaeb !important;
+  box-shadow: 0 0 0 8px #fffaeb !important;
+}
+.untitled-ui-icon.swal2-icon-success {
+  color: #039855 !important;
+  background-color: #ecfdf3 !important;
+  box-shadow: 0 0 0 8px #ecfdf3 !important;
+}
+.untitled-ui-icon.swal2-icon-info {
+  color: #1570ef !important;
+  background-color: #eff8ff !important;
+  box-shadow: 0 0 0 8px #eff8ff !important;
+}
+
+/* Title */
+.untitled-ui-title {
+  padding: 0 !important;
+  color: #101828 !important;
+  font-size: 1.125rem !important; /* 18px */
+  font-weight: 600 !important;
+  text-align: center !important;
+  margin-bottom: 4px !important;
+}
+
+/* Text */
+.untitled-ui-text {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #667085 !important;
+  font-size: 0.875rem !important; /* 14px */
+  text-align: center !important;
+  line-height: 1.5 !important;
+}
+
+/* Actions */
+.untitled-ui-actions {
+  margin: 32px 0 0 0 !important;
+  width: 100% !important;
+  display: flex !important;
+  gap: 12px !important;
+  justify-content: center !important;
+}
+
+/* Buttons Base */
+.swal2-styled.btn-untitled-destructive,
+.swal2-styled.btn-untitled-primary,
+.swal2-styled.btn-untitled-secondary {
+  border-radius: 8px !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  padding: 10px 18px !important;
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05) !important;
+  flex: 1 !important; /* Full width on mobile constrained by flex */
+  margin: 0 !important;
+  outline: none !important;
+}
+
+/* Destructive Button (Delete) */
+.swal2-styled.btn-untitled-destructive {
+  background-color: #d92d20 !important;
+  color: white !important;
+  border: 1px solid #d92d20 !important;
+}
+.swal2-styled.btn-untitled-destructive:hover {
+  background-color: #b42318 !important;
+  border-color: #b42318 !important;
+}
+
+/* Primary Button (Standard Action - Blue) */
+.swal2-styled.btn-untitled-primary {
+  background-color: #144bb8 !important; /* Brand Primary */
+  color: white !important;
+  border: 1px solid #144bb8 !important;
+}
+.swal2-styled.btn-untitled-primary:hover {
+  background-color: #0f3991 !important;
+  border-color: #0f3991 !important;
+}
+
+/* Secondary Button (Cancel) */
+.swal2-styled.btn-untitled-secondary {
+  background-color: #ffffff !important;
+  color: #344054 !important;
+  border: 1px solid #d0d5dd !important;
+}
+.swal2-styled.btn-untitled-secondary:hover {
+  background-color: #f9fafb !important;
+  color: #1d2939 !important;
+}
+
+/* Remove default focus ring which is ugly in Swal */
+.swal2-styled:focus {
+  box-shadow: 0 0 0 4px rgba(152, 162, 179, 0.14) !important;
+}
+.swal2-styled.btn-untitled-destructive:focus {
+  box-shadow: 0 0 0 4px rgba(240, 68, 56, 0.24) !important;
+}
+.swal2-styled.btn-untitled-primary:focus {
+  box-shadow: 0 0 0 4px rgba(20, 75, 184, 0.24) !important;
+}

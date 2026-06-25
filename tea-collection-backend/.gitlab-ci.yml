@@ -1,0 +1,22 @@
+stages:
+  - deploy
+
+deploy_laravel:
+  stage: deploy
+  image: alpine:latest
+  tags: []
+  before_script:
+    - apk update && apk add --no-cache openssh-client bash
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | ssh-add -
+    - mkdir -p ~/.ssh
+    - ssh -o StrictHostKeyChecking=no ubuntu@15.207.225.185 "exit"
+    - echo "15.207.225.185 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICxTbs4dqdk7E8n4Cj9gdw8zXX7a1UytkV0OnVyzDmfZ" >> ~/.ssh/known_hosts
+  script:
+    - echo "Pulling latest code on AWS Lightsail..."
+    - ssh -o StrictHostKeyChecking=no ubuntu@15.207.225.185 "cd /var/www/collection-back-end && cp .env.prod .env && git pull origin main && composer i && php artisan cache:clear && php artisan config:clear && php artisan migrate && php artisan db:seed && php artisan queue:restart"
+
+  only:
+    - main
+
+#  --url https://gitlab.com  --token glrt-t3_b_rT92G231aiek8jFWHk

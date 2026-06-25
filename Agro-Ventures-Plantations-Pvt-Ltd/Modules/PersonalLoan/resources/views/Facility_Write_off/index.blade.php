@@ -1,0 +1,326 @@
+@extends('layouts.master')
+@section('title')
+    Facility Write-off
+@endsection
+@section('content')
+    @component('components.breadcrumb')
+        @slot('li_1')
+            Forms
+        @endslot
+        @slot('title')
+            Facility Write-off
+        @endslot
+    @endcomponent
+    <!-- Varying modal content -->
+    <div class="modal fade" data-bs-backdrop="static" id="varyingcontentModal" tabindex="-1"
+         aria-labelledby="varyingcontentModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="varyingcontentModalLabel">Facility Write-off </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="submitForm" method="POST" action="{{ route('group_loan.write_off.store') }}">
+                        @csrf
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Facility Code <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="facility_code" id="facility_code">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Customer Code <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="customer_code" id="customer_code"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Customer Name <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="name" id="name" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">NIC <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="nic" id="nic" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Total Current Balance <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="total_current_balance"
+                                           id="total_current_balance" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Facility Amount <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="facility_amount" id="facility_amount"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Due Installment Count<span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="due_installment_count"
+                                           id="due_installment_count"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Over Payment<span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="over_payment" id="over_payment"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Interest<span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="interest" id="interest"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Total Areas Amount <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="total_areas_amount"
+                                           id="total_areas_amount" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Period<span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="period" id="period"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Total Default<span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="total_default" id="total_default"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Granting Date<span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="granting_date" id="granting_date"
+                                           readonly>
+                                </div>
+                            </div>
+                            <hr class="mt-2">
+                            <div class="row mt-2">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="message-text" class="col-form-label">Future Capital<span
+                                                class="text-danger">*</span> :</label>
+                                        <input type="text" class="form-control" name="future_capital"
+                                               id="future_capital">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="message-text" class="col-form-label">Future Interest<span
+                                                class="text-danger">*</span> :</label>
+                                        <input type="text" class="form-control" name="future_interest"
+                                               id="future_interest">
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="mt-4">
+                            <div class="row mt-2">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="message-text" class="col-form-label">Write-off Amount <span
+                                                class="text-danger">*</span> :</label>
+                                        <input type="text" class="form-control" name="write_off_amount"
+                                               id="write_off_amount">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="message-text" class="col-form-label">Remark <span
+                                                class="text-danger">*</span> :</label>
+                                        <textarea type="text" class="form-control" name="request_remark"
+                                                  id="request_remark"
+                                                  cols="10" rows="5"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer mt-5">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary">Save</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!--end row-->
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card table-responsive">
+                <div class="card-header align-items-center d-flex">
+                    <h4 class="card-title mb-0 flex-grow-1">Facility Write-off</h4>
+                </div><!-- end card header -->
+                <div class="card-body">
+                    {{-- @can('create-role')--}}
+                    <div class="hstack gap-2 mb-2 flex-wrap">
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bs-target="#varyingcontentModal" data-bs-whatever="@mdo">Add Facility Write-off
+                        </button>
+                    </div>
+                    {{-- @endcan--}}
+                    <table class="table table-striped table-bordered data-table">
+                        <thead class="table-light">
+                        <tr>
+                            <th scope="col">Id</th>
+                            <th scope="col">Facility Code</th>
+                            <th scope="col">NIC</th>
+                            <th scope="col">Customer Name</th>
+                            <th scope="col">Facility Amount</th>
+                            <th scope="col">Facility Status</th>
+                            <th scope="col">Total Areas Amount</th>
+                            <th scope="col">Current Default Amount</th>
+                            <th scope="col">Write-off Amount</th>
+                            <th scope="col">Remark</th>
+                            <th scope="col">Request User</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+        @endsection
+        @section('script')
+            <script src="{{ URL::asset('build/libs/prismjs/prism.js') }}"></script>
+            <script src="{{ URL::asset('build/js/app.js') }}"></script>
+            <script type="text/javascript">
+                $(function () {
+                    var table = $('.data-table').DataTable({
+                        processing: true
+                        , serverSide: true
+                        , ajax: "{{ route('group_loan.write_off.index') }}"
+                        , columns: [{
+                            data: 'id'
+                            , name: 'id'
+                        }
+                            , {
+                                data: 'facility.facility_code'
+                                , name: 'facility.facility_code'
+                            }
+                            , {
+                                data: 'facility.customer.nic'
+                                , name: 'facility.customer.nic'
+                            }
+                            , {
+                                data: 'facility.customer.name_with_initial'
+                                , name: 'facility.customer.name_with_initial'
+                            }
+                            , {
+                                data: 'facility.facility_amount'
+                                , name: 'facility.facility_amount'
+                            }
+                            , {
+                                data: 'facility_status'
+                                , name: 'facility_status'
+                            }
+                            , {
+                                data: 'total_areas_amount'
+                                , name: 'total_areas_amount'
+                            }
+                            , {
+                                data: 'total_default'
+                                , name: 'total_default'
+                            }
+                            , {
+                                data: 'write_off_amount'
+                                , name: 'write_off_amount'
+                            }
+                            , {
+                                data: 'request_remark'
+                                , name: 'request_remark'
+                            }
+                            , {
+                                data: 'request_user.name'
+                                , name: 'request_user.name'
+                            }, {
+                                data: 'status'
+                                , name: 'status'
+                            }
+                            ,],
+
+                    });
+                });
+
+                $('#facility_code').blur(function (e) {
+                    var code = $(this).val();
+                    $.ajax({
+                        url: '/group_loan/get_customer_by_facility_code/',
+                        method: 'get',
+                        dataType: 'json',
+                        data: {
+                            code: code
+                        }
+                        , success: function (response) {
+                            console.log(response);
+                            if (response.data != null) {
+                                $('#future_capital').val((response.futureCapital).toFixed(2));
+                                $('#future_interest').val((response.data.interest_balance).toFixed(2));
+                                $('#write_off_amount').val((response.data.current_balance).toFixed(2));
+                                $('#granting_date').val(response.data.grunting_date);
+                                $('#period').val(response.data.period);
+                                $('#interest').val((response.data.interest_balance).toFixed(2));
+                                $('#total_current_balance').val((response.data.current_balance).toFixed(2));
+                                $('#due_installment_count').val(response.data.due_installment_count);
+                                $('#over_payment').val((response.data.over_payment).toFixed(2));
+                                $('#customer_code').val(response.data.customer.code);
+                                $('#name').val(response.data.customer.name_with_initial);
+                                $('#nic').val(response.data.customer.nic);
+                                $('#facility_amount').val((response.data.facility_amount).toFixed(2));
+                                $('#total_default').val((response.default).toFixed(2));
+                                $('#total_areas_amount').val((response.default + response.total_due_amount).toFixed(2))
+                                $('#facility_status').val(response.data.facility_status);
+                            } else {
+                                $('#submitForm')[0].reset();
+                            }
+                        }
+                        , error: function (response) {
+                            $('#submitForm')[0].reset();
+                        }
+                    });
+                });
+                $('#write_off_amount').blur(function (e) {
+                    var amount = $(this).val();
+                    var default_amount = $('#total_default').val();
+                    if (default_amount < amount) {
+                        $(this).val(' ');
+                    }
+                });
+            </script>
+@endsection

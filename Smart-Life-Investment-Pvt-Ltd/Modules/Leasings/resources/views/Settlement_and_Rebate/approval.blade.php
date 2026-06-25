@@ -1,0 +1,428 @@
+@extends('layouts.master')
+@section('title')
+    Settlement & Rebate
+@endsection
+@section('content')
+    @component('components.breadcrumb')
+        @slot('li_1')
+            Leasing
+        @endslot
+        @slot('li_2')
+            Approvals
+        @endslot
+        @slot('title')
+            Settlement & Rebate
+        @endslot
+    @endcomponent
+    <!-- Varying modal content -->
+    <div class="modal fade" data-bs-backdrop="static" id="varyingcontentModal" tabindex="-1"
+         aria-labelledby="varyingcontentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="varyingcontentModalLabel">Settlement & Rebate </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="" method="POST" action="">
+                        @csrf
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Facility Code :<span
+                                            class="text-danger">*</span>:</label>
+                                    <input type="text" class="form-control" name="facility_code" id="facility_code">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Granting Date :<span
+                                            class="text-danger">*</span>:</label>
+                                    <input type="text" class="form-control" name="granting_date" id="granting_date">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">NIC <span
+                                            class="text-danger">*</span>
+                                        :</label>
+                                    <input type="text" class="form-control" name="nic" id="nic" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Customer Name <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="customer_name" id="customer_name"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Facility Amount <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="facility_amount" id="facility_amount"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Interest Rate <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="interest_rate" id="intrest_rate"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Interest Amount <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="interest_amount" id="interest_amount"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Period <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="period" id="period" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Due Count <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="due_count" id="due_count" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Installment <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="installment_amount"
+                                           id="installment_amount" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Total Paid Amount <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="total_paid_amount"
+                                           id="total_paid_amount" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Total Paid Capital <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="total_paid_capital"
+                                           id="total_paid_capital" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Paid Interest <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="total_paid_interest"
+                                           id="total_paid_interest" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Paid Default <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="total_paid_default"
+                                           id="total_paid_default" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Total Areas Amount <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="total_areas" id="total_areas"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Facility Balance Amount <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="loan_balance_amount"
+                                           id="loan_balance_amount" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Future Interest <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="future_interest"
+                                           id="future_interest" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Facility Status <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="loan_status" id="loan_status"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Rebate (%) <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="rebate" id="rebate">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Deduction Amount <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="deduction_amount"
+                                           id="deduction_amount" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">New Facility Balance <span
+                                            class="text-danger">*</span> :</label>
+                                    <input type="text" class="form-control" name="new_loan_balance"
+                                           id="new_loan_balance" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="message-text" class="col-form-label">Remark<span
+                                            class="text-danger">*</span> :</label>
+                                    <textarea type="text" class="form-control" name="request_remark" id="request_remark"
+                                              cols="10"
+                                              rows="5"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end row-->
+    <div class="modal fade" data-bs-backdrop="static" id="approveModel" tabindex="-1"
+         aria-labelledby="exampleModalgridLabel" aria-modal="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalgridLabel"> Settlement & Rebate Approve</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" id="submitFormApproved" action="{{ route('leasing.rebate_approved') }}">
+                        @csrf
+                        <input type="hidden" name="data_id" id="data_id">
+                        <div class="row g-3">
+                            <div class="col-xxl-12">
+                                <div class="form-group">
+                                    <label for="comment" class="form-label">Comment</label>
+                                    <textarea class="form-control" id="approved_remark" name="approved_remark"
+                                              placeholder="Enter Comment"></textarea>
+                                </div>
+                            </div><!--end col-->
+                            <div class="col-lg-12">
+                                <div class="hstack gap-2 justify-content-end">
+                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                    <button type="button" class="btn btn-primary save-button" id="submitFormBtnApproved">Save
+                                    </button>
+                                </div>
+                            </div><!--end col-->
+                        </div><!--end row-->
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card table-responsive">
+                <div class="card-header align-items-center d-flex">
+                    <h4 class="card-title mb-0 flex-grow-1"> Settlement & Rebate</h4>
+                </div><!-- end card header -->
+                <div class="card-body">
+                    <table class="table table-striped table-bordered data-table">
+                        <thead class="table-light">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Facility Code</th>
+                            <th scope="col">NIC</th>
+                            <th scope="col">Customer Name</th>
+                            <th scope="col">Facility Amount</th>
+                            <th scope="col">Interest Rate</th>
+                            <th scope="col">Period</th>
+                            <th scope="col">Due Count</th>
+                            <th scope="col">Installment</th>
+                            <th scope="col">Rebate</th>
+                            <th scope="col">Total Paid Amount</th>
+                            <th scope="col">Total Paid Capital</th>
+                            <th scope="col">Paid Interest</th>
+                            <th scope="col">Paid Default</th>
+                            <th scope="col">Future Interest</th>
+                            <th scope="col">Deduction Amount</th>
+                            <th scope="col">New Facility Balance</th>
+                            <th scope="col">Request User</th>
+                            <th scope="col">Remark</th>
+                            <th>Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+@section('script')
+    <script src="{{ URL::asset('build/libs/prismjs/prism.js') }}"></script>
+    <script src="{{ URL::asset('build/js/app.js') }}"></script>
+    <script type="text/javascript">
+        $(function () {
+            var table = $('.data-table').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "",
+                columns: [{
+                    data: 'id',
+                    name: 'id'
+                },
+                    {
+                        data: 'facility.facility_code',
+                        name: 'facility.facility_code'
+                    },
+                    {
+                        data: 'facility.customer.nic',
+                        name: 'facility.customer.nic'
+                    },
+                    {
+                        data: 'facility.customer.name_with_initial',
+                        name: 'facility.customer.name_with_initial'
+                    },
+                    {
+                        data: 'facility_amount',
+                        name: 'facility_amount'
+                    },
+                    {
+                        data: 'interest_rate',
+                        name: 'interest_rate'
+                    },
+
+                    {
+                        data: 'period',
+                        name: 'period'
+                    },
+                    {
+                        data: 'due_count',
+                        name: 'due_count'
+                    },
+                    {
+                        data: 'installment_amount',
+                        name: 'installment_amount'
+                    },
+                    {
+                        data: 'rebate',
+                        name: 'rebate'
+                    },
+                    {
+                        data: 'total_paid_amount',
+                        name: 'total_paid_amount'
+                    },
+                    {
+                        data: 'total_paid_capital',
+                        name: 'total_paid_capital'
+                    },
+                    {
+                        data: 'total_paid_interest',
+                        name: 'total_paid_interest'
+                    },
+                    {
+                        data: 'total_paid_default',
+                        name: 'total_paid_default'
+                    },
+                    {
+                        data: 'future_interest',
+                        name: 'future_interest'
+                    },
+                    {
+                        data: 'deduction_amount',
+                        name: 'deduction_amount'
+                    },
+                    {
+                        data: 'new_loan_balance',
+                        name: 'new_loan_balance'
+                    },
+                    {
+                        data: 'request_user.name',
+                        name: 'request_user.name'
+                    },
+                    {
+                        data: 'request_remark',
+                        name: 'request_remark'
+                    },
+                    {
+                        data: 'status',
+                        name: 'status'
+                    },
+                    {
+                        data: 'action',
+                        name: 'action'
+                    },
+                ],
+
+            });
+        });
+
+        $(document).on('click', '.btn-show', function () {
+            var data = $(this).data('data');
+            $('#facility_code').val(data.facility.facility_code);
+            $('#granting_date').val(data.granting_date);
+            $('#nic').val(data.facility.customer.nic);
+            $('#customer_name').val(data.facility.customer.name_with_initial);
+            $('#facility_amount').val((data.facility_amount).toFixed(2));
+            $('#intrest_rate').val((data.interest_rate).toFixed(2));
+            $('#interest_amount').val((data.interest_amount).toFixed(2));
+            $('#period').val(data.period);
+            $('#due_count').val(data.due_count);
+            $('#installment_amount').val(data.installment_amount);
+            $('#total_paid_amount').val((data.total_paid_amount).toFixed(2));
+            $('#total_paid_capital').val(data.total_paid_capital);
+            $('#total_paid_interest').val(data.total_paid_interest);
+            $('#total_paid_default').val(data.total_paid_default);
+            $('#total_areas').val((data.total_areas).toFixed(2));
+            $('#loan_balance_amount').val((data.loan_balance_amount).toFixed(2));
+            $('#future_interest').val((data.future_interest).toFixed(2));
+            $('#loan_status').val(data.loan_status);
+            $('#rebate').val(data.rebate);
+            $('#deduction_amount').val(data.deduction_amount);
+            $('#new_loan_balance').val(data.new_loan_balance);
+            $('#request_remark').val(data.request_remark);
+
+        });
+
+          $(document).on('click', '.btn-approve', function() {
+                var data = $(this).data('data');
+                $('#data_id').val(data);
+                $('#exampleModalgridLabel').text(' Settlement & Rebate Approve');
+                $('#approveModel #submitFormApproved').attr('action',
+                    "{{ route('leasing.rebate_approved') }}");
+                $('#submitFormBtnApproved').text('Approve').removeClass('btn-danger');
+                $('#approveModel').modal("show");
+            });
+
+            $(document).on('click', '.btn-reject', function() {
+                var data = $(this).data('data');
+                $('#data_id').val(data);
+                $('#exampleModalgridLabel').text(' Settlement & Rebate Reject');
+                $('#approveModel #submitFormApproved').attr('action',
+                    "{{ route('leasing.rebate_reject') }}");
+                $('#submitFormBtnApproved').text('Reject').addClass('btn-danger');
+                $('#approveModel').modal("show");
+            });
+    </script>
+@endsection

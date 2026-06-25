@@ -1,0 +1,13 @@
+[
+  {"main_category_id": "1", "sub_category_id": "1", "category_id": "47", "gl_code": "010100060001", "name": "Loan Stock", "is_cash_bank": "0", "show_to_branch": "0" },
+  {"main_category_id": "1", "sub_category_id": "1", "category_id": "47", "gl_code": "010100060002", "name": "Due Capital", "is_cash_bank": "0", "show_to_branch": "0" },
+  {"main_category_id": "1", "sub_category_id": "1", "category_id": "48", "gl_code": "010100070001", "name": "Interest Income Receivable", "is_cash_bank": "0", "show_to_branch": "0" },
+  {"main_category_id": "2", "sub_category_id": "3", "category_id": "49", "gl_code": "020100060001", "name": "Excess Rental Paid", "is_cash_bank": "0", "show_to_branch": "0" },
+  {"main_category_id": "4", "sub_category_id": "8", "category_id": "50", "gl_code": "040100030001", "name": "Interest Income", "is_cash_bank": "0", "show_to_branch": "0" },
+  {"main_category_id": "4", "sub_category_id": "9", "category_id": "51", "gl_code": "040200050001", "name": "Late Payment Penalty", "is_cash_bank": "0", "show_to_branch": "0" },
+  {"main_category_id": "4", "sub_category_id": "9", "category_id": "52", "gl_code": "040200060001", "name": "Compulsory Saving Income", "is_cash_bank": "0", "show_to_branch": "0" },
+  {"main_category_id": "4", "sub_category_id": "9", "category_id": "53", "gl_code": "040200070001", "name": "Document Processing Fee", "is_cash_bank": "0", "show_to_branch": "0" },
+  {"main_category_id": "4", "sub_category_id": "9", "category_id": "53", "gl_code": "040200070002", "name": "Loan Servicing Charge", "is_cash_bank": "0", "show_to_branch": "0" },
+  {"main_category_id": "4", "sub_category_id": "9", "category_id": "53", "gl_code": "040200070003", "name": "Other Charges", "is_cash_bank": "0", "show_to_branch": "0" },
+  {"main_category_id": "5", "sub_category_id": "14", "category_id": "54", "gl_code": "050500020001", "name": "Loan Interest Rebate Expense", "is_cash_bank": "0", "show_to_branch": "0" }
+]

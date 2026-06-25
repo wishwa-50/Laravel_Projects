@@ -1,0 +1,11 @@
+{
+    "name": "BusinessLoan",
+    "alias": "businessloan",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\BusinessLoan\\app\\Providers\\BusinessLoanServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,34 @@
+<?php
+
+use App\Enums\VehicleStatus;
+use App\Models\Api\V1\VehicleType;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('vehicles', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->foreignIdFor(VehicleType::class)->constrained();
+            $table->integer('capacity');
+            $table->string('status', 20)->default(VehicleStatus::AVAILABLE);
+            $table->text('description')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('vehicles');
+    }
+};

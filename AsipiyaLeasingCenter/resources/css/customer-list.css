@@ -1,0 +1,46 @@
+/* Modern Switch Styling */
+.form-switch .form-check-input {
+  width: 2.2em;
+  height: 1.1em;
+  cursor: pointer;
+}
+
+.form-switch .form-check-input:checked {
+  background-color: #764ba2;
+  border-color: #764ba2;
+}
+
+/* Glass Background (if used) */
+.glass-bg {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Table Modern Styles */
+.table-modern thead th {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.table-modern tbody td {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  vertical-align: middle;
+}
+
+.btn-primary-common {
+  background-color: #764ba2; /* Standard primary color from product view logic */
+  border-color: #764ba2;
+  color: #fff;
+}
+
+.btn-primary-common:hover {
+  background-color: #5d3b80;
+  border-color: #5d3b80;
+  color: #fff;
+}

@@ -1,0 +1,32 @@
+name: Deploy Loantube Staging 🚀
+
+on:
+  push:
+    branches: [ wishwa-old-dev-lead-managment-development ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH and Update Server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.REMOTE_HOST }}
+          username: ${{ secrets.REMOTE_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 22
+          script: |
+            cd /var/www/loantube-stating
+            
+            # Update Code
+            git fetch origin wishwa-old-dev-lead-managment-development
+            git reset --hard origin/wishwa-old-dev-lead-managment-development
+            
+            # Update PHP (using the flag to allow root user)
+            export COMPOSER_ALLOW_SUPERUSER=1
+            composer install --no-interaction --prefer-dist --optimize-autoloader
+            
+            # Update JS & Build
+            npm install
+            npm run build
+            

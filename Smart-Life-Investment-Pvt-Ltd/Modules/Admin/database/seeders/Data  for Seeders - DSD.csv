@@ -1,0 +1,341 @@
+Province Code,Province,District Code,District Name,DSD code,DSD Name
+1,western,1,colombo,1,colombo
+1,western,1,colombo,2,Embilipitiyawa
+1,western,1,colombo,3,Kaduwela
+1,western,1,colombo,4,Homagama
+1,western,1,colombo,5,Hanwella
+1,western,1,colombo,6,Padukka
+1,western,1,colombo,7,Maharagama
+1,western,1,colombo,8,Sri Jayawardanapura Kotte
+1,western,1,colombo,9,Thimbirigasyaya
+1,western,1,colombo,10,Dehiwala-Mount Lavinia
+1,western,1,colombo,11,Ratmalana
+1,western,1,colombo,12,Moratuwa
+1,western,1,colombo,13,Kesbewa
+1,Western,2,Gampaha,14,Negombo
+1,Western,2,Gampaha,15,Katana
+1,Western,2,Gampaha,16,Divulapitiya
+1,Western,2,Gampaha,17,Mirigama
+1,Western,2,Gampaha,18,Minuwangoda
+1,Western,2,Gampaha,19,Wattala
+1,Western,2,Gampaha,20,Ja-Ela
+1,Western,2,Gampaha,21,Gampaha
+1,Western,2,Gampaha,22,Attanagalla
+1,Western,2,Gampaha,23,Dompe
+1,Western,2,Gampaha,24,Mahara
+1,Western,2,Gampaha,25,Kelaniya
+1,Western,2,Gampaha,26,Biyagama
+1,Western,3,Kaluthara,27,Panadura
+1,Western,3,Kaluthara,28,Bandaragama
+1,Western,3,Kaluthara,29,Horana
+1,Western,3,Kaluthara,30,Ingiriya
+1,Western,3,Kaluthara,31,Bulathsinhala
+1,Western,3,Kaluthara,32,Madurawala
+1,Western,3,Kaluthara,33,Millaniya
+1,Western,3,Kaluthara,34,Kalutara
+1,Western,3,Kaluthara,35,Beruwala
+1,Western,3,Kaluthara,36,Dodangoda
+1,Western,3,Kaluthara,37,Mathugama
+1,Western,3,Kaluthara,38,Agalawatta
+1,Western,3,Kaluthara,39,Palindanuwara
+1,Western,3,Kaluthara,40,Walallavita
+2,Central,4,Kandy,41,Thumpane
+2,Central,4,Kandy,42,Poojapitiya
+2,Central,4,Kandy,43,Akurana
+2,Central,4,Kandy,44,Pathadumbara
+2,Central,4,Kandy,45,Panvila
+2,Central,4,Kandy,46,Udadumbara
+2,Central,4,Kandy,47,Minipe
+2,Central,4,Kandy,48,Medadumbara
+2,Central,4,Kandy,49,Kundasale
+2,Central,4,Kandy,50,Kandy Four Gravets & Gangawata Korale
+2,Central,4,Kandy,51,Harispattuwa
+2,Central,4,Kandy,52,Hatharaliyadda
+2,Central,4,Kandy,53,Yatinuwara
+2,Central,4,Kandy,54,Udunuwara
+2,Central,4,Kandy,55,Doluwa
+2,Central,4,Kandy,56,Pathahewaheta
+2,Central,4,Kandy,57,Delthota
+2,Central,4,Kandy,58,Udapalatha
+2,Central,4,Kandy,59,Ganga Ihala Korale
+2,Central,4,Kandy,60,Pasbage Korale
+2,Central,5,Matale,61,Galewela
+2,Central,5,Matale,62,Dambulla
+2,Central,5,Matale,63,Naula
+2,Central,5,Matale,64,Pallepola
+2,Central,5,Matale,65,Yatawatta
+2,Central,5,Matale,66,Matale
+2,Central,5,Matale,67,Ambanganga Korale
+2,Central,5,Matale,68,Laggala-Pallegama
+2,Central,5,Matale,69,Wilgamuwa
+2,Central,5,Matale,70,Rattota
+2,Central,5,Matale,71,Ukuwela
+2,Central,6,Nuware Eliya,72,Kothmale
+2,Central,6,Nuware Eliya,73,Kothmale (West)
+2,Central,6,Nuware Eliya,74,Hanguranketha
+2,Central,6,Nuware Eliya,75,Mathurata
+2,Central,6,Nuware Eliya,76,Walapane
+2,Central,6,Nuware Eliya,77,Nildandahinna
+2,Central,6,Nuware Eliya,78,Nuwara Eliya
+2,Central,6,Nuware Eliya,79,Thalawakale
+2,Central,6,Nuware Eliya,80,Ambagamuwa
+2,Central,6,Nuware Eliya,81,Norwood
+3,Southern,7,Galle,82,Benthota
+3,Southern,7,Galle,83,Balapitiya
+3,Southern,7,Galle,84,Karandeniya
+3,Southern,7,Galle,85,Elpitiya
+3,Southern,7,Galle,86,Niyagama
+3,Southern,7,Galle,87,Thawalama
+3,Southern,7,Galle,88,Neluwa
+3,Southern,7,Galle,89,Nagoda
+3,Southern,7,Galle,90,Baddegama
+3,Southern,7,Galle,91,Waduramba
+3,Southern,7,Galle,92,Welivitiya-Divithura
+3,Southern,7,Galle,93,Ambalangoda
+3,Southern,7,Galle,94,Hikkaduwa
+3,Southern,7,Galle,95,Rathgama
+3,Southern,7,Galle,96,Madampagama
+3,Southern,7,Galle,97,Galle Four Gravets
+3,Southern,7,Galle,98,Bope-Poddala
+3,Southern,7,Galle,99,Akmeemana
+3,Southern,7,Galle,100,Yakkalamulla
+3,Southern,7,Galle,101,Imaduwa
+3,Southern,7,Galle,102,Habaraduwa
+3,Southern,7,Galle,103,Gonapinuwala
+3,Southern,8,Matara,104,Pitabeddara
+3,Southern,8,Matara,105,Kotapola
+3,Southern,8,Matara,106,Pasgoda
+3,Southern,8,Matara,107,Mulatiyana
+3,Southern,8,Matara,108,Athuraliya
+3,Southern,8,Matara,109,Akuressa
+3,Southern,8,Matara,110,Welipitiya
+3,Southern,8,Matara,111,Malimbada
+3,Southern,8,Matara,112,Kamburupitiya
+3,Southern,8,Matara,113,Hakmana
+3,Southern,8,Matara,114,Kirinda Puhulwella
+3,Southern,8,Matara,115,Thihagoda
+3,Southern,8,Matara,116,Weligama
+3,Southern,8,Matara,117,Four Gravets
+3,Southern,8,Matara,118,Devinuwara
+3,Southern,8,Matara,119,Dickwella
+3,Southern,9,Hambantota,120,Sooriyawewa
+3,Southern,9,Hambantota,121,Lunugamvehera
+3,Southern,9,Hambantota,122,Tissamaharama
+3,Southern,9,Hambantota,123,Hambantota
+3,Southern,9,Hambantota,124,Ambalantota
+3,Southern,9,Hambantota,125,Angunakolapelessa
+3,Southern,9,Hambantota,126,Weeraketiya
+3,Southern,9,Hambantota,127,Katuwana
+3,Southern,9,Hambantota,128,Okewela
+3,Southern,9,Hambantota,129,Beliatta
+3,Southern,9,Hambantota,130,Tangalle
+3,Southern,9,Hambantota,131,Walasmulla
+4,Northern,10,Jaffna,132,Island North (Kayts)
+4,Northern,10,Jaffna,133,Valikamam West (Chankanai)
+4,Northern,10,Jaffna,134,Valikamam South-West (Sandilipay)
+4,Northern,10,Jaffna,135,Valikamam North (Tellipallai)
+4,Northern,10,Jaffna,136,Valikamam South (Uduvil)
+4,Northern,10,Jaffna,137,valikamam-East(kopayi)
+4,Northern,10,Jaffna,138,"Vadamaradchy South-West, Karaveddy"
+4,Northern,10,Jaffna,139,Vadamaradchi East (Maruthnkerny)
+4,Northern,10,Jaffna,140,Vadamaradchi North (Point Pedro)
+4,Northern,10,Jaffna,141,Thenmaradchi (Chavakachcheri)
+4,Northern,10,Jaffna,142,Nallur
+4,Northern,10,Jaffna,143,Jaffna
+4,Northern,10,Jaffna,144,"Island South ,Velanai"
+4,Northern,10,Jaffna,145,Delft
+4,Northern,10,Jaffna,146,Karainagar
+4,Northern,11,Mannar,147,Mannar Town
+4,Northern,11,Mannar,148,Manthai West
+4,Northern,11,Mannar,149,Madhu
+4,Northern,11,Mannar,150,Nanaddan
+4,Northern,11,Mannar,151,Musalai
+4,Northern,12,Vavuniya,152,Vavuniya North
+4,Northern,12,Vavuniya,153,Vavuniya South
+4,Northern,12,Vavuniya,154,Vavuniya
+4,Northern,12,Vavuniya,155,Vengalacheddikulam
+4,Northern,13,Mullaitivu,156,Thunukkai
+4,Northern,13,Mullaitivu,157,Manthai East
+4,Northern,13,Mullaitivu,158,Puthukudiyiruppu
+4,Northern,13,Mullaitivu,159,Oddusuddan
+4,Northern,13,Mullaitivu,160,Maritimepattu
+4,Northern,13,Mullaitivu,161,Welioya
+4,Northern,14,Kilinochchi,162,Pachchilaipalli
+4,Northern,14,Kilinochchi,163,Kandavalai
+4,Northern,14,Kilinochchi,164,Karachchi
+4,Northern,14,Kilinochchi,165,Poonakary
+5,Eastern,15,Batticaloa,166,Koralai Pattu North
+5,Eastern,15,Batticaloa,167,Koralai Pattu West (Oddamavadi)
+5,Eastern,15,Batticaloa,168,Koralai Pattu (Valachchenai)
+5,Eastern,15,Batticaloa,169,Eravur Pattu
+5,Eastern,15,Batticaloa,170,Eravur Town
+5,Eastern,15,Batticaloa,171,Manmunai North
+5,Eastern,15,Batticaloa,172,Manmunai West
+5,Eastern,15,Batticaloa,173,Kattankudy
+5,Eastern,15,Batticaloa,174,Manmunai Pattu (Arayampathy
+5,Eastern,15,Batticaloa,175,Manmunai South-West
+5,Eastern,15,Batticaloa,176,Porativu Pattu
+5,Eastern,15,Batticaloa,177,Manmunai South & Eruvil Pattu
+5,Eastern,15,Batticaloa,178,Koralai Pattu South (Kiran)
+5,Eastern,15,Batticaloa,179,Koralai Pattu Central
+5,Eastern,16,Ampara,180,Dehiattakandiya
+5,Eastern,16,Ampara,181,Padiyathalawa
+5,Eastern,16,Ampara,182,Mahaoya
+5,Eastern,16,Ampara,183,Uhana
+5,Eastern,16,Ampara,184,Ampara
+5,Eastern,16,Ampara,185,Navithanvelly
+5,Eastern,16,Ampara,186,Samanthurai
+5,Eastern,16,Ampara,187,Kalmunai
+5,Eastern,16,Ampara,188,Sainthamarathu
+5,Eastern,16,Ampara,189,Kalmunai North Sub Office
+5,Eastern,16,Ampara,190,Karaitivu
+5,Eastern,16,Ampara,191,Ninthavur
+5,Eastern,16,Ampara,192,Addalaichenai
+5,Eastern,16,Ampara,193,Irakkamam
+5,Eastern,16,Ampara,194,Akkaraipattu
+5,Eastern,16,Ampara,195,Alayadiwembu
+5,Eastern,16,Ampara,196,Damana
+5,Eastern,16,Ampara,197,Thirukkovil
+5,Eastern,16,Ampara,198,Pothuvil
+5,Eastern,16,Ampara,199,Lahugala
+5,Eastern,17,Trincomalee,200,Padavi Sri Pura
+5,Eastern,17,Trincomalee,201,Kuchchaveli
+5,Eastern,17,Trincomalee,202,Gomarankadawala
+5,Eastern,17,Trincomalee,203,Morawewa
+5,Eastern,17,Trincomalee,204,Trincomalee Town and Gravets
+5,Eastern,17,Trincomalee,205,Thambalagamuwa
+5,Eastern,17,Trincomalee,206,Kantalai
+5,Eastern,17,Trincomalee,207,Kinniya
+5,Eastern,17,Trincomalee,208,Muthur
+5,Eastern,17,Trincomalee,209,Seruwila
+5,Eastern,17,Trincomalee,210,Verugal
+6,North-Western,18,Kurunegala,211,Giribawa
+6,North-Western,18,Kurunegala,212,Galgamuwa
+6,North-Western,18,Kurunegala,213,Ehetuwewa
+6,North-Western,18,Kurunegala,214,Ambanpola
+6,North-Western,18,Kurunegala,215,Kotavehera
+6,North-Western,18,Kurunegala,216,Rasnayakapura
+6,North-Western,18,Kurunegala,217,Nikaweratiya
+6,North-Western,18,Kurunegala,218,Mahawa
+6,North-Western,18,Kurunegala,219,Polpithigama
+6,North-Western,18,Kurunegala,220,Ibbagamuwa
+6,North-Western,18,Kurunegala,221,Ganewatta
+6,North-Western,18,Kurunegala,222,Wariyapola
+6,North-Western,18,Kurunegala,223,Kobeigane
+6,North-Western,18,Kurunegala,224,Bingiriya
+6,North-Western,18,Kurunegala,225,Panduwasnuwara
+6,North-Western,18,Kurunegala,226,Paduwasnuwara East
+6,North-Western,18,Kurunegala,227,Bamunakotuwa
+6,North-Western,18,Kurunegala,228,Maspotha
+6,North-Western,18,Kurunegala,229,Kurunegala
+6,North-Western,18,Kurunegala,230,Mallawapitiya
+6,North-Western,18,Kurunegala,231,Mawathagama
+6,North-Western,18,Kurunegala,232,Rideegama
+6,North-Western,18,Kurunegala,233,Weerambugedara
+6,North-Western,18,Kurunegala,234,Kuliyapitiya East
+6,North-Western,18,Kurunegala,235,Kuliyapitiya West
+6,North-Western,18,Kurunegala,236,Udubaddawa
+6,North-Western,18,Kurunegala,237,Pannala
+6,North-Western,18,Kurunegala,238,Narammala
+6,North-Western,18,Kurunegala,239,Alawwa
+6,North-Western,18,Kurunegala,240,Polgahawela
+6,North-Western,19,Puttalam,241,Kalpitiya
+6,North-Western,19,Puttalam,242,Vanathavilluwa
+6,North-Western,19,Puttalam,243,Karuwalagaswewa
+6,North-Western,19,Puttalam,244,Nawagattegama
+6,North-Western,19,Puttalam,245,Puttalam
+6,North-Western,19,Puttalam,246,Mundalama
+6,North-Western,19,Puttalam,247,Mahakumbukkadawala
+6,North-Western,19,Puttalam,248,Anamaduwa
+6,North-Western,19,Puttalam,249,Pallama
+6,North-Western,19,Puttalam,250,Arachchikattuwa
+6,North-Western,19,Puttalam,251,Chilaw
+6,North-Western,19,Puttalam,252,Madampe
+6,North-Western,19,Puttalam,253,Mahawewa
+6,North-Western,19,Puttalam,254,Nattandiya
+6,North-Western,19,Puttalam,255,Wennappuwa
+6,North-Western,19,Puttalam,256,Dankotuwa
+7,North-Central,20,Anuradhapura,257,Padaviya
+7,North-Central,20,Anuradhapura,258,Padaviya
+7,North-Central,20,Anuradhapura,259,Kebithigollewa
+7,North-Central,20,Anuradhapura,260,Mahavilachchiya
+7,North-Central,20,Anuradhapura,261,Nuwaragam Palatha Central
+7,North-Central,20,Anuradhapura,262,Rambewa
+7,North-Central,20,Anuradhapura,263,Kahatagasdigiliya
+7,North-Central,20,Anuradhapura,264,Horowpothana
+7,North-Central,20,Anuradhapura,265,Galenbindunuwewa
+7,North-Central,20,Anuradhapura,266,Mihinthale
+7,North-Central,20,Anuradhapura,267,Nuwaragam Palatha East
+7,North-Central,20,Anuradhapura,268,Nachchadoowa
+7,North-Central,20,Anuradhapura,269,Nochchiyagama
+7,North-Central,20,Anuradhapura,270,Rajanganaya
+7,North-Central,20,Anuradhapura,271,Thambuttegama
+7,North-Central,20,Anuradhapura,272,Thalawa
+7,North-Central,20,Anuradhapura,273,Thirappane
+7,North-Central,20,Anuradhapura,274,Kekirawa
+7,North-Central,20,Anuradhapura,275,Palugaswewa
+7,North-Central,20,Anuradhapura,276,Ipalogama
+7,North-Central,20,Anuradhapura,277,Galnewa
+7,North-Central,20,Anuradhapura,278,Palagala
+7,North-Central,21,Polonnaruwa,279,Hingurakgoda
+7,North-Central,21,Polonnaruwa,280,Medirigiriya
+7,North-Central,21,Polonnaruwa,281,Lankapura
+7,North-Central,21,Polonnaruwa,282,Welikanda
+7,North-Central,21,Polonnaruwa,283,Dimbulagala
+7,North-Central,21,Polonnaruwa,284,Thamankaduwa
+7,North-Central,21,Polonnaruwa,285,Elahera
+8,Uva,22,Badulla,286,Mahiyanganaya
+8,Uva,22,Badulla,287,Rideemaliyadda
+8,Uva,22,Badulla,288,Meegahakivula
+8,Uva,22,Badulla,289,Kandaketiya
+8,Uva,22,Badulla,290,Soranathota
+8,Uva,22,Badulla,291,Passara
+8,Uva,22,Badulla,292,Lunugala
+8,Uva,22,Badulla,293,Badulla
+8,Uva,22,Badulla,294,Hali-Ela
+8,Uva,22,Badulla,295,Uva-Paranagama
+8,Uva,22,Badulla,296,Welimada
+8,Uva,22,Badulla,297,Bandarawela
+8,Uva,22,Badulla,298,Ella
+8,Uva,22,Badulla,299,Haputale
+8,Uva,22,Badulla,300,Haldummulla
+8,Uva,23,Moneragala,301,Bibile
+8,Uva,23,Moneragala,302,Madulla
+8,Uva,23,Moneragala,303,Medagama
+8,Uva,23,Moneragala,304,Siyambalanduwa
+8,Uva,23,Moneragala,305,Moneragala
+8,Uva,23,Moneragala,306,Badalkumbura
+8,Uva,23,Moneragala,307,Wellawaya
+8,Uva,23,Moneragala,308,Buttala
+8,Uva,23,Moneragala,309,Katharagama
+8,Uva,23,Moneragala,310,Thanamalvila
+8,Uva,23,Moneragala,311,Sevanagala
+9,Sabaragamuwa,24,Rathnapura,312,Eheliyagoda
+9,Sabaragamuwa,24,Rathnapura,313,Kuruvita
+9,Sabaragamuwa,24,Rathnapura,314,Kiriella
+9,Sabaragamuwa,24,Rathnapura,315,Ratnapura
+9,Sabaragamuwa,24,Rathnapura,316,Imbulpe
+9,Sabaragamuwa,24,Rathnapura,317,Balangoda
+9,Sabaragamuwa,24,Rathnapura,318,Kalthota
+9,Sabaragamuwa,24,Rathnapura,319,Opanayaka
+9,Sabaragamuwa,24,Rathnapura,320,Pelmadulla
+9,Sabaragamuwa,24,Rathnapura,321,Elapatha
+9,Sabaragamuwa,24,Rathnapura,322,Ayagama
+9,Sabaragamuwa,24,Rathnapura,323,Kalawana
+9,Sabaragamuwa,24,Rathnapura,324,Nivithigala
+9,Sabaragamuwa,24,Rathnapura,325,Kahawatta
+9,Sabaragamuwa,24,Rathnapura,326,Godakawela
+9,Sabaragamuwa,24,Rathnapura,327,Weligepola
+9,Sabaragamuwa,24,Rathnapura,328,Embilipitiya
+9,Sabaragamuwa,24,Rathnapura,329,Kolonna
+9,Sabaragamuwa,25,Kegalle,330,Rambukkana
+9,Sabaragamuwa,25,Kegalle,331,Mawanella
+9,Sabaragamuwa,25,Kegalle,332,Aranayaka
+9,Sabaragamuwa,25,Kegalle,333,Kegalle
+9,Sabaragamuwa,25,Kegalle,334,Galigamuwa
+9,Sabaragamuwa,25,Kegalle,335,Warakapola
+9,Sabaragamuwa,25,Kegalle,336,Ruwanwella
+9,Sabaragamuwa,25,Kegalle,337,Bulathkohupitiya
+9,Sabaragamuwa,25,Kegalle,338,Yatiyanthota
+9,Sabaragamuwa,25,Kegalle,339,Dehiovita
+9,Sabaragamuwa,25,Kegalle,340,Deraniyagala

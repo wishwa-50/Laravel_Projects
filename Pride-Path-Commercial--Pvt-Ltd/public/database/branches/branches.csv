@@ -1,0 +1,2 @@
+id,province_id,district_id,city_id,code,name,branch_manager_id,contact_no,latitude,longitude,address,created_by,updated_by,deleted_by,deleted_at,created_at,updated_at
+1,1,2,21,HO,Head OFFICE,1,786258205,1.1111111,1.222222,"No 221/1A,Colombo Rd,Gampaha",1,NULL,NULL,NULL,2023-08-01,NULL

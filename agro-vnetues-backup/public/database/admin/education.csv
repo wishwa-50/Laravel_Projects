@@ -1,0 +1,16 @@
+id,education
+1,No Formal Education
+2,Primary Education (Grade 1-5)
+3,Junior Secondary (Grade 6-10)
+4,Ordinary Level (O/L)
+5,Advanced Level (A/L)
+6,National Vocational Qualification (NVQ Level 1-4)
+7,Diploma
+8,Higher National Diploma (HND)
+9,Bachelor\s Degree
+10,Professional Qualification (e.g., CIMA, ACCA)
+11,Postgraduate Diploma
+12,Master\s Degree (MA/MSc/MBA)
+13,MPhil
+14,PhD
+15,Other

@@ -1,0 +1,15 @@
+php artisan module:migrate Admin --force;
+php artisan module:migrate BusinessLoan --force;
+php artisan module:migrate Customer --force;
+php artisan module:migrate Finance --force;
+php artisan module:migrate GroupLoan --force;
+php artisan module:migrate Leasings --force;
+php artisan module:migrate Mortgage --force;
+php artisan module:migrate Pawning --force;
+php artisan module:migrate PersonalLoan --force;
+php artisan module:migrate Recovery --force;
+php artisan migrate --force;
+php artisan module:seed Admin --class=PermissionSeeder --force;
+composer update --no-interaction
+
+php artisan key:generate;

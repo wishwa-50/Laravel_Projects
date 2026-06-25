@@ -1,0 +1,74 @@
+<?php
+
+namespace Modules\PersonalLoan\app\Models;
+use App\Models\Traits\UserActivityLogger;
+
+use App\Models\Traits\BranchFilterTrait;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class PersonalLoanPaymentTransactionSummery extends Model
+{
+    use UserActivityLogger, HasFactory, BranchFilterTrait;
+
+    /**
+     * The attributes that are mass assignable.
+     */
+    protected $fillable = [
+        'facility_code',
+        'facility_id',
+        'amount',
+        'capital',
+        'interest',
+        'debit',
+        'credit',
+        'default_amount',
+        'compulsory_saving',
+        'receipt_no',
+        'payment_type',
+        'transaction_category',
+        'cheque_no',
+        'balance',
+        'status',
+        'remark',
+        'date',
+        'installment_status',
+        'default_balance',
+        'interest_balance',
+        'capital_balance',
+        'compulsory_saving_balance',
+        'status_by',
+        'created_by',
+        'updated_by',
+        'created_ip',
+        'updated_ip',
+        'receipt_no_id',
+        'line_default_balance',
+        'line_compulsory_saving_balance',
+        'line_interest_balance',
+        'line_capital_balance',
+    ];
+    protected $table = 'personal_loan_payment_transaction_summeries';
+
+    public function facility(): BelongsTo
+    {
+        return $this->belongsTo(PersonalLoanFacilityDetails::class, 'facility_id');
+    }
+
+    public function created_by(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by', 'id');
+    }
+
+    /**
+     * Get the user that owns the PaymentTransactionSummery
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function receipt(): BelongsTo
+    {
+        return $this->belongsTo(PersonalLoanPayment::class, 'receipt_no_id');
+    }
+}

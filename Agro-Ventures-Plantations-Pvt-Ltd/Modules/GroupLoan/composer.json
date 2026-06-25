@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/grouploan",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\GroupLoan\\": "",
+            "Modules\\GroupLoan\\App\\": "app/",
+            "Modules\\GroupLoan\\Database\\Factories\\": "database/factories/",
+            "Modules\\GroupLoan\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\GroupLoan\\Tests\\": "tests/"
+        }
+    }
+}

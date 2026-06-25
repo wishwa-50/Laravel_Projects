@@ -1,0 +1,20 @@
+[
+  {"id":"1","report_name":"Balance Sheet","report_type":"BS","report_category":"Non Current Assets","created_by":"1"},
+  {"id":"2","report_name":"Balance Sheet","report_type":"BS","report_category":"Current Assets","created_by":"1"},
+  {"id":"3","report_name":"Balance Sheet","report_type":"BS","report_category":"Equity","created_by":"1"},
+  {"id":"4","report_name":"Balance Sheet","report_type":"BS","report_category":"Non Current Liabilities","created_by":"1"},
+  {"id":"5","report_name":"Balance Sheet","report_type":"BS","report_category":"Current Liabilities","created_by":"1"},
+  {"id":"6","report_name":"Profit and Loss Report","report_type":"PL","report_category":"Revenues","created_by":"1"},
+  {"id":"7","report_name":"Profit and Loss Report","report_type":"PL","report_category":"Cost Of Goods Sold","created_by":"1"},
+  {"id":"8","report_name":"Profit and Loss Report","report_type":"PL","report_category":"Operating Expenses","created_by":"1"},
+  {"id":"9","report_name":"Profit and Loss Report","report_type":"PL","report_category":"Non Operating Expenses","created_by":"1"},
+  {"id":"10","report_name":"Profit and Loss Report","report_type":"PL","report_category":"Tax Expenses","created_by":"1"},
+  {"id":"11","report_name":"Note to Balance Sheet","report_type":"Note2BS","report_category":null,"created_by":"1"},
+  {"id":"12","report_name":"Note to Profit and Loss","report_type":"Note2PL","report_category":null,"created_by":"1"},
+  {"id":"13","report_name":"Cash Flow Statement","report_type":"CashFlow","report_category":"Operation Activities Cash In","created_by":"1"},
+  {"id":"14","report_name":"Cash Flow Statement","report_type":"CashFlow","report_category":"Operation Activities Cash Out","created_by":"1"},
+  {"id":"15","report_name":"Cash Flow Statement","report_type":"CashFlow","report_category":"Investment Activities Cash In","created_by":"1"},
+  {"id":"16","report_name":"Cash Flow Statement","report_type":"CashFlow","report_category":"Investment Activities Cash Out","created_by":"1"},
+  {"id":"17","report_name":"Cash Flow Statement","report_type":"CashFlow","report_category":"Financing Activities Cash In","created_by":"1"},
+  {"id":"18","report_name":"Cash Flow Statement","report_type":"CashFlow","report_category":"Financing Activities Cash Out","created_by":"1"}
+]

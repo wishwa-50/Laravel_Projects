@@ -1,0 +1,11 @@
+{
+    "name": "PersonalLoan",
+    "alias": "personalloan",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\PersonalLoan\\app\\Providers\\PersonalLoanServiceProvider"
+    ],
+    "files": []
+}

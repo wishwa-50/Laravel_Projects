@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models\HRM;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\HRM\Company;
+
+class SalaryAddition extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    /**
+     * The attributes that are mass assignable.
+     */
+
+    protected $fillable = [
+        'name',
+        'type',
+        'company_id',
+        'status',
+    ];
+
+    public function company()
+    {
+        return $this->belongsTo(Company::class, 'company_id');
+    }
+}

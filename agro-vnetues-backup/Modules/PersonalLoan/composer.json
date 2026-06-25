@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/personalloan",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\PersonalLoan\\": "",
+            "Modules\\PersonalLoan\\App\\": "app/",
+            "Modules\\PersonalLoan\\Database\\Factories\\": "database/factories/",
+            "Modules\\PersonalLoan\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\PersonalLoan\\Tests\\": "tests/"
+        }
+    }
+}

@@ -1,0 +1,1073 @@
+id,occupational 
+1,Account Manager
+2,Accountant
+3,Actor
+4,Actuarial Analyst
+5,Actuary
+6,Acupuncturist
+7,Acute Care Nurse
+8,Administrative Assistant
+9,Administrative Coordinator
+10,Advertising Coordinator
+11,Advertising Manager
+12,Aerospace Engineer
+13,Aesthetician
+14,Agricultural Engineer
+15,Agricultural Equipment Operator
+16,Agricultural Inspector
+17,Agronomist
+18,Air Conditioning Mechanic
+19,Air Traffic Controller
+20,Aircraft Dispatcher
+21,Aircraft Mechanic
+22,Airfield Operations Specialist
+23,Airline Pilot
+24,Algorithm Engineer
+25,Allergist
+26,Ambulance Dispatcher
+27,Ambulance Driver
+28,Amusement Park Attendant
+29,Anesthesiologist
+30,Animal Breeder
+31,Animal Caretaker
+32,Animal Control Worker
+33,Animal Nutritionist
+34,Animal Shelter Manager
+35,Animal Trainer
+36,Animator
+37,Anthropologist
+38,App Developer
+39,Appliance Repair Technician
+40,Aquacultural Manager
+41,Aquaculture Manager
+42,Aquarist
+43,Arborist
+44,Archaeologist
+45,Architect
+46,Architectural Drafter
+47,Archivist
+48,Armored Car Guard
+49,Art Appraiser
+50,Art Conservator
+51,Art Director
+52,Art Handler
+53,Art Model
+54,Art Restorer
+55,Art Therapist
+56,Artificial Intelligence Specialist
+57,Artist
+58,Asphalt Worker
+59,Assessor
+60,Astrobiologist
+61,Astronaut
+62,Astronomer
+63,Astrophysicist
+64,Athlete
+65,Athletic Trainer
+66,Auctioneer
+67,Audio Engineer
+68,Audiologist
+69,Auditor
+70,Auto Detailer
+71,Auto Mechanic
+72,Automotive Engineer
+73,Automotive Painter
+74,Aviation Inspector
+75,Baggage Handler
+76,Bailiff
+77,Baker
+78,Ballet Dancer
+79,Bank Examiner
+80,Bank Manager
+81,Bank Teller
+82,Barber
+83,Barista
+84,Bartender
+85,Beekeeper
+86,Behavioral Therapist
+87,Bicycle Mechanic
+88,Billing Clerk
+89,Biochemist
+90,Bioengineer
+91,Bioinformatics Scientist
+92,Biologist
+93,Biomedical Engineer
+94,Biophysicist
+95,Biostatistician
+96,Biotechnologist
+97,Blacksmith
+98,Blaster
+99,Blogger
+100,Blood Bank Technician
+101,Boat Builder
+102,Boat Captain
+103,Boilermaker
+104,Book Conservator
+105,Book Editor
+106,Bookbinder
+107,Bookkeeper
+108,Botanist
+109,Brewer
+110,Brewmaster
+111,Bridge Inspector
+112,Broadcast Engineer
+113,Broadcast News Analyst
+114,Broadcast Technician
+115,Broker
+116,Budget Analyst
+117,Building Contractor
+118,Building Inspector
+119,Bulldozer Operator
+120,Bus Driver
+121,Busboy
+122,Business Analyst
+123,Business Consultant
+124,Business Development Manager
+125,Business Intelligence Analyst
+126,Business Teacher
+127,Butcher
+128,Buyer
+129,C++ Developer
+130,Cabin Crew Member
+131,Cabinetmaker
+132,Cable Installer
+133,Cable Technician
+134,Call Center Manager
+135,Call Center Representative
+136,Calligrapher
+137,Camera Operator
+138,Cameraman
+139,Campaign Director
+140,Campaign Manager
+141,Candle Maker
+142,Cannabis Grower
+143,Cantor
+144,Car Salesperson
+145,Cardiologist
+146,Carpenter
+147,Cartographer
+148,Cartoonist
+149,Cashier
+150,Casino Dealer
+151,Casino Manager
+152,Casting Agent
+153,Casting Director
+154,Caterer
+155,Catering Manager
+156,Cell Biologist
+157,Cellist
+158,Cement Mason
+159,Cement Mixer
+160,Ceramic Artist
+161,Chaplain
+162,Charity Fundraiser
+163,Chauffeur
+164,Chef
+165,Chemical Engineer
+166,Chemical Operator
+167,Chemist
+168,Chief Executive Officer (CEO)
+169,Chief Operating Officer (COO)
+170,Chief Technology Officer (CTO)
+171,Child Psychologist
+172,Childcare Worker
+173,Chimney Sweep
+174,Chiropractic Assistant
+175,Chiropractor
+176,Choreographer
+177,Cinematographer
+178,City Clerk
+179,City Council Member
+180,City Planner
+181,Civil Drafter
+182,Civil Engineer
+183,Claims Adjuster
+184,Claims Examiner
+185,Claims Investigator
+186,Cleaner
+187,Clergy Member
+188,Climatologist
+189,Clinical Data Manager
+190,Clinical Laboratory Scientist
+191,Clinical Nurse Specialist
+192,Clinical Psychologist
+193,Clinical Research Coordinator
+194,Clown
+195,CNC Machinist
+196,CNC Programmer
+197,Coach
+198,Coaching Assistant
+199,Cobbler
+200,Collection Agent
+201,Collection Manager
+202,Collision Repair Technician
+203,Commercial Diver
+204,Commercial Fisherman
+205,Commodities Trader
+206,Communications Specialist
+207,Community Health Worker
+208,Community Organizer
+209,Community Service Manager
+210,Compensation and Benefits Manager
+211,Compliance Manager
+212,Compliance Officer
+213,Compliance Specialist
+214,Composer
+215,Computer Animator
+216,Computer Programmer
+217,Computer Systems Analyst
+218,Concierge
+219,Concrete Finisher
+220,Concrete Pump Operator
+221,Conductor (Music)
+222,Confectioner
+223,Conservation Officer
+224,Conservation Scientist
+225,Construction Equipment Operator
+226,Construction Estimator
+227,Construction Foreman
+228,Construction Inspector
+229,Construction Laborer
+230,Construction Manager
+231,Construction Superintendent
+232,Construction Worker
+233,Consultant
+234,Consumer Advocate
+235,Content Creator
+236,Content Manager
+237,Content Strategist
+238,Continuous Improvement Manager
+239,Contortionist
+240,Contract Administrator
+241,Control Room Operator
+242,Control Systems Engineer
+243,Controller
+244,Cook
+245,Copy Editor
+246,Copywriter
+247,Corporate Lawyer
+248,Corporate Trainer
+249,Correctional Officer
+250,Cosmetologist
+251,Cosmetology Instructor
+252,Cost Estimator
+253,Costume Designer
+254,Counseling Psychologist
+255,Counselor
+256,Court Clerk
+257,Court Reporter
+258,Craft Artist
+259,Craft Brewer
+260,Crane Operator
+261,Credit Analyst
+262,Credit Counselor
+263,Criminal Investigator
+264,Criminalist
+265,Crisis Counselor
+266,Critical Care Nurse
+267,Crop Scientist
+268,Crossing Guard
+269,Cryptographer
+270,Culinary Arts Instructor
+271,Cultural Advisor
+272,Customer Service Manager
+273,Customer Service Representative
+274,Customs Broker
+275,Customs Officer
+276,Cyber Forensics Specialist
+277,Cybersecurity Analyst
+278,Cytogenetic Technologist
+279,Dairy Farmer
+280,Dance Instructor
+281,Data Analyst
+282,Data Architect
+283,Data Entry Clerk
+284,Data Manager
+285,Data Scientist
+286,Database Administrator
+287,Database Designer
+288,Database Developer
+289,Debt Collector
+290,Deck Officer
+291,Deckhand
+292,Defense Attorney
+293,Delivery Driver
+294,Demographer
+295,Dental Assistant
+296,Dental Hygienist
+297,Dentist
+298,Dermatologist
+299,Derrick Operator
+300,Design Engineer
+301,Desktop Publisher
+302,Desktop Support Technician
+303,Detective
+304,Development Director
+305,Developmental Psychologist
+306,Diagnostic Medical Sonographer
+307,Diagnostic Radiologist
+308,Dietetic Technician
+309,Dietitian
+310,Digital Marketing Specialist
+311,Diplomat
+312,Direct Support Professional
+313,Director of Photography
+314,Disaster Recovery Specialist
+315,Disc Jockey (DJ)
+316,Dishwasher
+317,Distribution Manager
+318,Diver
+319,Divorce Lawyer
+320,Documentary Filmmaker
+321,Dog Handler
+322,Dog Trainer
+323,Dog Walker
+324,Domestic Worker
+325,Door-to-Door Sales Worker
+326,Draftsman
+327,Drama Teacher
+328,Dramatherapist
+329,Dramaturg
+330,Dredger
+331,Driver
+332,Dry Cleaner
+333,Drywall Installer
+334,Dyeing Machine Operator
+335,Ecologist
+336,Economist
+337,Editor
+338,Editorial Assistant
+339,Education Administrator
+340,Education Consultant
+341,Educator
+342,Electrical Engineer
+343,Electrician
+344,Electro-Mechanical Technician
+345,Electrocardiogram (EKG) Technician
+346,Electroencephalographic (EEG) Technologist
+347,Electrologist
+348,Electronic Engineer
+349,Elementary School Teacher
+350,Elevator Installer
+351,Elevator Repairer
+352,Embryologist
+353,Emergency Management Director
+354,Emergency Medical Technician (EMT)
+355,Emergency Room Nurse
+356,Employee Relations Specialist
+357,Employment Interviewer
+358,Endocrinologist
+359,Endodontist
+360,Energy Auditor
+361,Energy Consultant
+362,Energy Engineer
+363,Engineering Technician
+364,English Teacher
+365,Entertainer
+366,Entertainment Lawyer
+367,Environmental Compliance Inspector
+368,Environmental Consultant
+369,Environmental Economist
+370,Environmental Engineer
+371,Environmental Health Officer
+372,Environmental Planner
+373,Environmental Scientist
+374,Epidemiologist
+375,Ergonomist
+376,Esthetician
+377,Event Coordinator
+378,Event Planner
+379,Executive Assistant
+380,Exercise Instructor
+381,Exercise Physiologist
+382,Exhibition Designer
+383,Exploration Geologist
+384,Explosives Worker
+385,Export Manager
+386,Fabric Cutter
+387,Fabricator
+388,Facilities Manager
+389,Family Nurse Practitioner
+390,Family Physician
+391,Family Therapist
+392,Farm Equipment Mechanic
+393,Farm Manager
+394,Fashion Designer
+395,Fashion Illustrator
+396,Fashion Merchandiser
+397,Fashion Stylist
+398,Fence Installer
+399,Field Auditor
+400,Field Service Technician
+401,Film Archivist
+402,Film Critic
+403,Film Director
+404,Film Editor
+405,Financial Advisor
+406,Financial Analyst
+407,Financial Controller
+408,Financial Examiner
+409,Financial Manager
+410,Financial Planner
+411,Fingerprint Analyst
+412,Fire Inspector
+413,Fire Investigator
+414,Fire Prevention Specialist
+415,Fire Protection Engineer
+416,Firefighter
+417,Fish Farm Manager
+418,Fish Hatchery Technician
+419,Fisherman
+420,Fitness Trainer
+421,Flight Attendant
+422,Flight Engineer
+423,Flooring Installer
+424,Floral Designer
+425,Florist
+426,Food and Beverage Manager
+427,Food Inspector
+428,Food Safety Specialist
+429,Food Scientist
+430,Foreign Language Teacher
+431,Foreign Service Officer
+432,Forensic Accountant
+433,Forensic Anthropologist
+434,Forensic Odontologist
+435,Forensic Psychologist
+436,Forensic Scientist
+437,Forest Fire Inspector
+438,Forest Ranger
+439,Forester
+440,Forklift Operator
+441,Fragrance Chemist
+442,Framer
+443,Franchise Consultant
+444,Franchise Owner
+445,Freight Agent
+446,Freight Forwarder
+447,Fundraiser
+448,Fundraising Coordinator
+449,Furniture Designer
+450,Furniture Finisher
+451,Gaffer
+452,Game Designer
+453,Game Developer
+454,Game Warden
+455,Gaming Dealer
+456,Gaming Surveillance Officer
+457,Garbage Collector
+458,Garden Designer
+459,Gardener
+460,Gemologist
+461,General Practitioner
+462,Genetic Counselor
+463,Genetic Engineer
+464,Geographer
+465,Geologist
+466,Geophysicist
+467,Geotechnical Engineer
+468,GIS Specialist
+469,Glass Blower
+470,Glazier
+471,Goldsmith
+472,Grader
+473,Graphic Designer
+474,Groomer
+475,Groundskeeper
+476,Gunsmith
+477,Gynecologic Oncologist
+478,Gynecologist
+479,Hair Stylist
+480,Handyman
+481,Hardware Engineer
+482,Health and Safety Officer
+483,Health Educator
+484,Health Services Manager
+485,Healthcare Administrator
+486,Healthcare Consultant
+487,Hearing Aid Specialist
+488,Heavy Equipment Operator
+489,Helicopter Pilot
+490,Herpetologist
+491,High School Principal
+492,Hiking Guide
+493,Histologist
+494,Histopathologist
+495,Historian
+496,Holographer
+497,Home Health Aide
+498,Homeopath
+499,Hops Farmer
+500,Horse Trainer
+501,Horticulturist
+502,Hospital Administrator
+503,Hospitality Manager
+504,Host/Hostess
+505,Hotel Concierge
+506,Hotel Manager
+507,Housekeeper
+508,Human Factors Engineer
+509,Human Resources Assistant
+510,Human Resources Manager
+511,Human Services Worker
+512,HVAC Technician
+513,Hydraulic Engineer
+514,Hydrogeologist
+515,Hydrologist
+516,Hypnotherapist
+517,Illustration Editor
+518,Illustrator
+519,Imaging Specialist
+520,Import/Export Coordinator
+521,Industrial Designer
+522,Industrial Engineer
+523,Industrial Hygienist
+524,Industrial Machinery Mechanic
+525,Industrial Production Manager
+526,Infection Control Specialist
+527,Information Security Analyst
+528,Information Systems Manager
+529,Injection Molding Machine Operator
+530,Instrument Technician
+531,Insurance Agent
+532,Insurance Appraiser
+533,Intelligence Analyst
+534,Interaction Designer
+535,Interior Decorator
+536,Interior Designer
+537,International Aid Worker
+538,International Trade Specialist
+539,Internet Marketer
+540,Interpreter
+541,Intervention Specialist
+542,Inventory Analyst
+543,Investment Banker
+544,Ironworker
+545,IT Consultant
+546,IT Coordinator
+547,IT Project Manager
+548,IT Security Specialist
+549,IT Support Engineer
+550,IT Support Specialist
+551,Jeweler
+552,Jockey
+553,Journalism Teacher
+554,Journalist
+555,Judge
+556,Juvenile Correctional Officer
+557,Karate Instructor
+558,Kinesiologist
+559,Kitchen Manager
+560,Labor Relations Specialist
+561,Laboratory Animal Caretaker
+562,Laboratory Technician
+563,Land Agent
+564,Land Surveyor
+565,Landscape Architect
+566,Landscape Architect
+567,Landscape Gardener
+568,Landscape Technician
+569,Laser Technician
+570,Lathe Operator
+571,Laundry Attendant
+572,Lawyer
+573,Layout Artist
+574,Legal Nurse Consultant
+575,Legislative Assistant
+576,Librarian
+577,Library Assistant
+578,Library Technician
+579,Licensed Practical Nurse
+580,Life Coach
+581,Lifeguard
+582,Light Technician
+583,Lighting Designer
+584,Lighting Technician
+585,Line Cook
+586,Loan Officer
+587,Lobbyist
+588,Log Grader
+589,Log Scaler
+590,Logistician
+591,Logistics Manager
+592,Machine Feeder
+593,Machine Operator
+594,Magazine Editor
+595,Magician
+596,Magistrate
+597,Maintenance Mechanic
+598,Maintenance Supervisor
+599,Maintenance Worker
+600,Makeup Artist
+601,Makeup Consultant
+602,Mall Security Guard
+603,Management Analyst
+604,Management Consultant
+605,Manicurist
+606,Manufacturing Engineer
+607,Manufacturing Technician
+608,Marine Biologist
+609,Marine Engineer
+610,Market Analyst
+611,Market Research Analyst
+612,Market Researcher
+613,Marketing Consultant
+614,Marketing Manager
+615,Marketing Research Analyst
+616,Marriage Counselor
+617,Massage Therapist
+618,Material Handler
+619,Materials Engineer
+620,Materials Planner
+621,Mathematician
+622,Mathematics Teacher
+623,Mechanic
+624,Mechanical Drafter
+625,Mechanical Engineer
+626,Mediator
+627,Medical Assistant
+628,Medical Biller
+629,Medical Coder
+630,Medical Examiner
+631,Medical Laboratory Technician
+632,Medical Records Clerk
+633,Medical Social Worker
+634,Medical Transcriptionist
+635,Meeting Planner
+636,Mental Health Counselor
+637,Mental Health Nurse
+638,Merchandising Manager
+639,Metal Fabricator
+640,Meteorological Technician
+641,Meteorologist
+642,Microbiologist
+643,Microelectronics Engineer
+644,Midwife
+645,Military Analyst
+646,Military Lawyer
+647,Military Officer
+648,Mill Operator
+649,Millwright
+650,Mine Safety Engineer
+651,Mining Engineer
+652,Model
+653,Molecular Biologist
+654,Mortgage Broker
+655,Motion Graphics Designer
+656,Motorboat Mechanic
+657,Multimedia Artist
+658,Museum Curator
+659,Museum Educator
+660,Music Arranger
+661,Music Producer
+662,Music Teacher
+663,Musician
+664,Nail Technician
+665,Nanny
+666,Natural Resource Manager
+667,Naval Architect
+668,Network Administrator
+669,Network Architect
+670,Network Engineer
+671,Neurologist
+672,Neurosurgeon
+673,Nonprofit Manager
+674,Nuclear Engineer
+675,Nuclear Medicine Technologist
+676,Nuclear Physicist
+677,Numismatist
+678,Nurse
+679,Nurse Anesthetist
+680,Nurse Manager
+681,Nurse Midwife
+682,Nurse Practitioner
+683,Nursing Assistant
+684,Nutritional Therapist
+685,Nutritionist
+686,Obstetrician
+687,Occupational Health and Safety Specialist
+688,Occupational Health Nurse
+689,Occupational Therapist
+690,Oceanographer
+691,Office Manager
+692,Oncologist
+693,Operations Analyst
+694,Operations Manager
+695,Operations Research Analyst
+696,Ophthalmic Technician
+697,Ophthalmologist
+698,Optical Engineer
+699,Optician
+700,Optometrist
+701,Oracle Developer
+702,Oral Surgeon
+703,Orthodontist
+704,Orthopedic Surgeon
+705,Osteopath
+706,Outdoor Adventure Guide
+707,Overhead Crane Operator
+708,Packaging Engineer
+709,Packaging Machine Operator
+710,Painter
+711,Paleontologist
+712,Paramedic
+713,Park Ranger
+714,Parole Officer
+715,Patent Attorney
+716,Patent Examiner
+717,Pathologist
+718,Payroll Administrator
+719,Pediatrician
+720,Penetration Tester
+721,Perfusionist
+722,Personal Assistant
+723,Personal Banker
+724,Personal Trainer
+725,Pest Control Technician
+726,Pet Groomer
+727,Petroleum Engineer
+728,Petroleum Geologist
+729,Petroleum Technician
+730,Pharmaceutical Sales Representative
+731,Pharmacist
+732,Pharmacy Technician
+733,Philosophy Professor
+734,Photographer
+735,Photojournalist
+736,Physical Therapist
+737,Physical Therapist Assistant
+738,Physician
+739,Physician Assistant
+740,Physicist
+741,Piano Teacher
+742,Piano Tuner
+743,Pilot
+744,Pipefitter
+745,Pipelayer
+746,Pipeline Engineer
+747,Plant Manager
+748,Plant Operator
+749,Plasterer
+750,Plastic Surgeon
+751,Platemaker
+752,Plumber
+753,Podiatric Surgeon
+754,Podiatrist
+755,Police Officer
+756,Policy Analyst
+757,Political Advisor
+758,Political Scientist
+759,Polygraph Examiner
+760,Postal Worker
+761,Power Plant Operator
+762,Precision Instrument Repairer
+763,Preschool Teacher
+764,Pricing Analyst
+765,Printer
+766,Private Investigator
+767,Probate Lawyer
+768,Probation Counselor
+769,Probation Officer
+770,Procurement Specialist
+771,Producer
+772,Product Designer
+773,Product Manager
+774,Production Artist
+775,Production Clerk
+776,Production Designer
+777,Production Planner
+778,Production Supervisor
+779,Professor
+780,Program Evaluator
+781,Programmer
+782,Project Manager
+783,Projectionist
+784,Property Appraiser
+785,Property Developer
+786,Proposal Manager
+787,Prosthetist
+788,Psychiatrist
+789,Psychologist
+790,Public Defender
+791,Public Health Administrator
+792,Public Health Educator
+793,Public Health Inspector
+794,Public Relations Specialist
+795,Public Safety Officer
+796,Publisher
+797,Publishing Rights Manager
+798,Purchasing Agent
+799,Quality Assurance Inspector
+800,Quality Control Analyst
+801,Quality Control Inspector
+802,Quantity Surveyor
+803,Quantum Physicist
+804,Quarry Worker
+805,Radiation Protection Technician
+806,Radiation Safety Officer
+807,Radiation Therapist
+808,Radiologic Technologist
+809,Rail Car Repairer
+810,Rail Engineer
+811,Rail Track Layer
+812,Range Manager
+813,Reactor Operator
+814,Real Estate Agent
+815,Real Estate Appraiser
+816,Realtor
+817,Reception Supervisor
+818,Receptionist
+819,Recreation Director
+820,Recreation Therapist
+821,Recruiter
+822,Recruitment Consultant
+823,Recycling Coordinator
+824,Referee
+825,Refuse Collector
+826,Regional Planner
+827,Registered Nurse
+828,Registrar
+829,Regulatory Affairs Specialist
+830,Rehabilitation Counselor
+831,Relationship Manager
+832,Religious Education Director
+833,Relocation Specialist
+834,Remote Sensing Technician
+835,Renewable Energy Consultant
+836,Repair Technician
+837,Reporter
+838,Reporter
+839,Research Analyst
+840,Research Scientist
+841,Reservoir Engineer
+842,Residential Advisor
+843,Respiratory Therapist
+844,Restaurant Host
+845,Restaurant Manager
+846,Restoration Ecologist
+847,Retail Buyer
+848,Retail Loss Prevention Specialist
+849,Retail Manager
+850,Retail Sales Associate
+851,Revenue Agent
+852,Risk Manager
+853,Robotics Engineer
+854,Robotics Technician
+855,Roof Bolter
+856,Roofer
+857,Roustabout
+858,Rug Cleaner
+859,Safety Coordinator
+860,Safety Engineer
+861,Safety Inspector
+862,Sales Analyst
+863,Sales Engineer
+864,Sales Manager
+865,Sales Representative
+866,Sanitation Engineer
+867,Sanitation Worker
+868,Satellite Technician
+869,Saw Operator
+870,School Administrator
+871,School Counselor
+872,School Psychologist
+873,School Superintendent
+874,Scientific Illustrator
+875,Scriptwriter
+876,Sculptor
+877,Security Guard
+878,Seismologist
+879,Senior Caregiver
+880,SEO Specialist
+881,Septic Tank Servicer
+882,Service Coordinator
+883,Service Technician
+884,Set Designer
+885,Set Painter
+886,Sheet Metal Worker
+887,Ship Captain
+888,Ship Engineer
+889,Ship Fitter
+890,Shipwright
+891,Shopkeeper
+892,Ski Instructor
+893,Slot Machine Mechanic
+894,Social Media Analyst
+895,Social Media Consultant
+896,Social Media Manager
+897,Social Science Researcher
+898,Social Worker
+899,Sociologist
+900,Sociology Professor
+901,Software Developer
+902,Software Engineer
+903,Soil and Plant Scientist
+904,Soil Scientist
+905,Solar Energy Technician
+906,Solar Panel Installer
+907,Songwriter
+908,Sound Designer
+909,Sound Engineer
+910,Spa Therapist
+911,Special Education Teacher
+912,Speech Therapist
+913,Speech Writer
+914,Speech-Language Pathologist
+915,Sport Psychologist
+916,Sports Agent
+917,Sports Medicine Physician
+918,Stained Glass Artist
+919,Statistician
+920,Stenographer
+921,Sterile Processing Technician
+922,Stockbroker
+923,Stone Cutter
+924,Store Manager
+925,Story Editor
+926,Street Vendor
+927,Stress Analyst
+928,Structural Drafter
+929,Structural Engineer
+930,Substance Abuse Counselor
+931,Substance Abuse Nurse
+932,Supply Chain Analyst
+933,Supply Chain Manager
+934,Support Specialist
+935,Surgeon
+936,Surgical Nurse
+937,Survey Technician
+938,Surveyor
+939,Sustainability Specialist
+940,Swimming Instructor
+941,Systems Administrator
+942,Systems Analyst
+943,Systems Architect
+944,Systems Engineer
+945,Tailor
+946,Talent Acquisition Specialist
+947,Tattoo Artist
+948,Tax Accountant
+949,Tax Advisor
+950,Tax Associate
+951,Tax Consultant
+952,Tax Lawyer
+953,Tax Specialist
+954,Taxi Driver
+955,Taxidermist
+956,Teacher
+957,Teacher's Aide
+958,Technical Analyst
+959,Technical Illustrator
+960,Technical Recruiter
+961,Technical Sales Engineer
+962,Technical Support Specialist
+963,Technical Writer
+964,Technology Specialist
+965,Telecommunications Engineer
+966,Telecommunications Technician
+967,Telemarketer
+968,Television Producer
+969,Textile Designer
+970,Textile Worker
+971,Theater Manager
+972,Theater Technician
+973,Theme Park Manager
+974,Therapist
+975,Thermal Engineer
+976,Ticket Agent
+977,Tile Setter
+978,Title Examiner
+979,Tool Designer
+980,Tool Grinder
+981,Toolmaker
+982,Tour Guide
+983,Tourism Manager
+984,Town Planner
+985,Toxicologist
+986,Toy Designer
+987,Trade Show Coordinator
+988,Traffic Controller
+989,Traffic Engineer
+990,Train Conductor
+991,Training Manager
+992,Training Specialist
+993,Translator
+994,Transmission Engineer
+995,Transplant Coordinator
+996,Transport Inspector
+997,Transport Planner
+998,Transportation Analyst
+999,Transportation Planner
+1000,Travel Agent
+1001,Travel Counselor
+1002,Travel Guide
+1003,Travel Nurse
+1004,Travel Writer
+1005,Treasury Analyst
+1006,Tree Climber
+1007,Tree Trimmer
+1008,Truck Driver
+1009,Turbine Mechanic
+1010,TV Presenter
+1011,Underwriter
+1012,Unmanned Aerial Vehicle (UAV) Pilot
+1013,Upholsterer
+1014,Urban Forester
+1015,Urban Planner
+1016,User Experience Researcher
+1017,Utility Meter Reader
+1018,UX/UI Designer
+1019,Vacuum Technician
+1020,Valet
+1021,Valve Technician
+1022,Vending Machine Mechanic
+1023,Veterinarian
+1024,Veterinary Assistant
+1025,Veterinary Pathologist
+1026,Veterinary Technician
+1027,Video Editor
+1028,Video Game Tester
+1029,Videographer
+1030,Videographer
+1031,Vintner
+1032,Violin Maker
+1033,Virtual Assistant
+1034,Vocational Counselor
+1035,Voice Actor
+1036,Volunteer Coordinator
+1037,Waiter/Waitress
+1038,Warehouse Clerk
+1039,Warehouse Manager
+1040,Warehouse Worker
+1041,Warranty Administrator
+1042,Wastewater Engineer
+1043,Watchmaker
+1044,Water Quality Technician
+1045,Water Resource Specialist
+1046,Water Treatment Specialist
+1047,Water Well Driller
+1048,Weather Forecaster
+1049,Web Designer
+1050,Web Developer
+1051,Webmaster
+1052,Wedding Coordinator
+1053,Welder
+1054,Welder-Fitter
+1055,Wildlife Biologist
+1056,Wind Energy Engineer
+1057,Wind Turbine Technician
+1058,Window Cleaner
+1059,Woodworker
+1060,Woodworking Machine Operator
+1061,Workforce Development Specialist
+1062,Workforce Planner
+1063,Writer
+1064,Yoga Instructor
+1065,Yoga Studio Manager
+1066,Youth Counselor
+1067,Youth Worker
+1068,Zoning Technician
+1069,Zoo Veterinarian
+1070,Zookeeper
+1071,Zoologist
+1072,Zymologist

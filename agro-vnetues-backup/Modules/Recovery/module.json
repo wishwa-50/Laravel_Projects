@@ -1,0 +1,11 @@
+{
+    "name": "Recovery",
+    "alias": "recovery",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Recovery\\app\\Providers\\RecoveryServiceProvider"
+    ],
+    "files": []
+}

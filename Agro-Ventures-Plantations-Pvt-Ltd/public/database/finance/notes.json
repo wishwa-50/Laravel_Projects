@@ -1,0 +1,13 @@
+[
+  {"id":"1","name":"Current Assets","note_no":"1","status":"active"},
+  {"id":"2","name":"Fixed Assets","note_no":"2","status":"active"},
+  {"id":"3","name":"Accumulated Depreciation","note_no":"3","status":"active"},
+  {"id":"4","name":"Current Liabilities","note_no":"4","status":"active"},
+  {"id":"5","name":"Long-term Liabilities","note_no":"5","status":"active"},
+  {"id":"6","name":"Equity","note_no":"6","status":"active"},
+  {"id":"7","name":"Revenue","note_no":"7","status":"active"},
+  {"id":"8","name":"Operating Expenses","note_no":"8","status":"active"},
+  {"id":"9","name":"Other Income","note_no":"9","status":"active"},
+  {"id":"10","name":"Non-Operating Expenses","note_no":"10","status":"active"},
+  {"id":"11","name":"Depreciation","note_no":"11","status":"active"}
+]

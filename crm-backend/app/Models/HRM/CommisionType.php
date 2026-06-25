@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models\HRM;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\HRM\Company;
+use Modules\Hr\Database\Factories\CommisionTypeFactory;
+
+class CommisionType extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    /**
+     * The attributes that are mass assignable.
+     */
+
+    protected $fillable = [
+        'name',
+        'code',
+        'company_id',
+        'status',
+    ] ;
+
+    public function company()
+    {
+        return $this->belongsTo(Company::class, 'company_id');
+    }
+}

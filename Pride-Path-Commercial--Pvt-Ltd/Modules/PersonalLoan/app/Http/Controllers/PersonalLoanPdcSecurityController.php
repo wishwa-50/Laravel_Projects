@@ -1,0 +1,157 @@
+<?php
+
+namespace Modules\PersonalLoan\app\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\Traits\CommonCRUDTrait;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Modules\Admin\app\Models\Bank;
+use Modules\Customer\app\Models\Customer;
+use Modules\PersonalLoan\app\Http\Requests\PersonalLoanPdcSecurityRequest;
+use Modules\PersonalLoan\app\Models\PersonalLoanFacilityDetails;
+use Modules\PersonalLoan\app\Models\PersonalLoanLoanCode;
+use Modules\PersonalLoan\app\Models\PersonalLoanPdcSecurity;
+use Throwable;
+use Yajra\DataTables\Facades\DataTables;
+
+class PersonalLoanPdcSecurityController extends Controller
+{
+    use CommonCRUDTrait;
+
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
+    {
+        try {
+            if ($request->ajax()) {
+                $data = PersonalLoanPdcSecurity::with('customer', 'facility', 'bank');//->latest('id');
+                return DataTables::of($data)
+                    ->addIndexColumn()
+                    ->addColumn('id', function () {
+                        static $id = 1;
+                        return $id++;
+                    })
+                    ->addColumn('action', function ($data) {
+                        $buttons = '';
+                        $buttons .= ' <button data-bs-toggle="modal" data-bs-target="#varyingcontentModal"';
+                        $buttons .= 'class="btn btn-info btn-sm btn-show m-1" data-data="' . $data->id . '"><i class="ri ri-newspaper-fill"></i></button> ';
+                        $buttons .= ' <button data-bs-toggle="modal" data-bs-target="#varyingcontentModal"';
+                        $buttons .= 'class="btn btn-warning btn-sm btn-edit m-1" data-data="' . $data->id . '"><i class="ri ri-edit-2-fill"></i></button> ';
+
+                        return $buttons;
+                    })
+                    ->rawColumns(['action'])
+                    ->make(true);
+            }
+            return view('personalloan::PDC_Security.index');
+        } catch (\Throwable $th) {
+            return response()->json(['message' => $th->getMessage(), 'status' => false], 500);
+        }
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('personalloan::create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(PersonalLoanPdcSecurityRequest $request)
+    {
+        try {
+            $facility_code = PersonalLoanLoanCode::where('facility_code', $request->loan_code)->first();
+            $customer=Customer::find($facility_code->customer_id);
+            $input = $request->all();
+            if ($request->type != 'cheque')
+                $input['cheque_status'] = null;
+            $input['customer_id'] = $facility_code->customer_id;
+            $input['facility_code_id'] = $facility_code->id;
+            $pdc = $this->commonCreate($input, PersonalLoanPdcSecurity::class);
+            if ($pdc)
+                return response()->json(['message' => 'PDC Security Create Successfully !',
+                'next' => true,
+                'next_path' => route('personal_loan.pl_facility.index'),//credit_evaluation/
+                'next_process_name' => 'Facility Details',
+                'next_param_name' => 'customer_code',
+                'next_param_value' =>  $customer->code ?? '',
+                'status' => true], 200);
+        } catch (\Throwable $e) {
+            return response()->json(['message' => $e->getMessage(), 'status' => false], 500);
+        }
+    }
+
+    /**
+     * Show the specified resource.
+     */
+    public function show($id)
+    {
+        $data = PersonalLoanPdcSecurity::with('customer', 'facility')->findOrFail($id);
+        return $data;
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit($id)
+    {
+        $data = PersonalLoanPdcSecurity::with('customer', 'facility')->findOrFail($id);
+        return $data;
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, $id)
+    {
+        try {
+            $customerId = PersonalLoanFacilityDetails::where('facility_code', $request->loan_code)->pluck('customer_id')->first();
+            $facility_id = PersonalLoanLoanCode::where('facility_code', $request->loan_code)->pluck('id')->first();
+            $input = $request->all();
+            if ($request->type != 'cheque')
+                $input['cheque_status'] = null;
+            $input['customer_id'] = $customerId;
+            $input['facility_code_id'] = $facility_id;
+            $pdc = $this->commonUpdate($id, $input, PersonalLoanPdcSecurity::class);
+            if ($pdc)
+                return response()->json(['message' => 'PDC Security Updated Successfully !', 'status' => true], 200);
+        } catch (\Throwable $e) {
+            return response()->json(['message' => $e->getMessage(), 'status' => false], 500);
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy($id)
+    {
+        //
+    }
+
+    function get_customer_detail_name(Request $request)
+    {
+        try {
+            $facilityCodeId = PersonalLoanLoanCode::where('facility_code', $request->code)->exists();
+            if ($facilityCodeId) {
+                $customerName = PersonalLoanFacilityDetails::with('customer')
+                    ->where('facility_code', $request->code)->first();
+                $bank = Bank::all();
+                if ($customerName == null) {
+                    $customer =   PersonalLoanLoanCode::where('facility_code', $request->code)->with('customer')->first();
+                    return response()->json(['data' =>  $customer->customer, 'bank' => $bank]);
+                } else {
+                    return response()->json(['data' => $customerName->customer, 'bank' => $bank]);
+                }
+            } else
+                return response()->json(['message' => 'The facility code is invalid.', 'status' => false], 500);
+        } catch (Throwable $th) {
+            return response()->json(['error' => $th->getMessage()], 404);
+        }
+    }
+}

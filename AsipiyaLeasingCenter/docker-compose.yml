@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: mfmvc-app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+    ports:
+      - "9001:9000"
+    networks:
+      - mfmvc-network
+      - shared_net
+
+networks:
+  mfmvc-network:
+  shared_net:      # Define the external network
+    external: true
+    
+volumes:
+  dbdata:

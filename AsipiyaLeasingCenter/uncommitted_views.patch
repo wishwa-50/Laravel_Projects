@@ -1,0 +1,113 @@
+diff --git a/resources/views/pages/FieldStructure/FieldStructure.blade.php b/resources/views/pages/FieldStructure/FieldStructure.blade.php
+index d74ac0a..48cb2d2 100755
+--- a/resources/views/pages/FieldStructure/FieldStructure.blade.php
++++ b/resources/views/pages/FieldStructure/FieldStructure.blade.php
+@@ -38,15 +38,18 @@
+        to ensure the border/rounded styling is applied above theme rules. */
+     .card.card-modern.main-section-wrapper {
+         border: 2px solid var(--primary-color, #0d6efd) !important;
+-        border-radius: 12px !important; /* rounded corners for sections */
+-        padding: 0.35rem !important; /* small outer padding so border is visible */
+-        background: transparent !important; /* keep inner card background distinct */
++        border-radius: 12px !important;
++        /* rounded corners for sections */
++        padding: 0.35rem !important;
++        /* small outer padding so border is visible */
++        background: transparent !important;
++        /* keep inner card background distinct */
+         box-shadow: 0 10px 30px rgba(13, 110, 253, 0.06) !important;
+         margin-bottom: 1rem !important;
+     }
+ 
+     /* Ensure the inner card keeps matching rounded corners and white background */
+-    .card.card-modern.main-section-wrapper > .card.card-modern {
++    .card.card-modern.main-section-wrapper>.card.card-modern {
+         border-radius: 10px !important;
+         background: var(--card-bg, #ffffff) !important;
+     }
+@@ -208,9 +211,7 @@
+                                     <div class="d-flex gap-2 mb-4">
+                                         <div class="flex-grow-1" style="min-width: 0;">
+                                             <select id="officer-dropdown" class="form-select select2"
+-                                                data-placeholder="Select Officer (Customer)"
+-                                                data-ajax-url="{{ route('customers.search') }}"
+-                                                data-route-id-selector="#select-route">
++                                                data-placeholder="Select Officer">
+                                                 <option value=""></option>
+                                             </select>
+                                         </div>
+@@ -800,7 +801,6 @@
+                         <label class="form-label fw-bold">New Field Officer</label>
+                         <select name="officer_id" id="center-officer-dropdown" class="form-select select2" required
+                             data-placeholder="Select New Officer"
+-                            data-ajax-url="{{ route('field-structure.get-officers', session('branch_id')) }}"
+                             data-exclude-ids="">
+                             <option value=""></option>
+                         </select>
+@@ -2742,7 +2742,7 @@
+                 url: `/field-structure/get-officers/${branchId}`,
+                 method: 'GET',
+                 success: function(response) {
+-                        const selectors = ['#officer-dropdown', '#modal-officer-dropdown', '#modal-center-incharge', '#modal-group-leader', '#center-officer-dropdown'];
++                        const selectors = ['#officer-dropdown', '#modal-officer-dropdown', '#center-officer-dropdown'];
+ 
+                         selectors.forEach(selector => {
+                             const dropdown = $(selector);
+@@ -2762,48 +2762,6 @@
+                                 dropdown.trigger('change.select2');
+                             }
+                         });
+-
+-                        // Log warning if no officers & Populate Dummy Data
+-                        if (!response.creditOfficers || response.creditOfficers.length === 0) {
+-                            console.warn('No officers found for this branch, loading dummy data.');
+-
+-                            const dummyOfficers = [{
+-                                    id: 101,
+-                                    name: 'Saman Kumara'
+-                                }
+-
+-                                ,
+-                                {
+-                                    id: 102,
+-                                    name: 'Nimal Perera'
+-                                }
+-
+-                                ,
+-                                {
+-                                    id: 103,
+-                                    name: 'Kamal Gunarathne'
+-                                }
+-
+-                                ,
+-                                {
+-                                    id: 104,
+-                                    name: 'Sunil Shantha'
+-                                }
+-
+-                            ];
+-
+-                            selectors.forEach(selector => {
+-                                const dropdown = $(selector);
+-
+-                                // Ensure we don't have duplicates if run multiple times (though we empty above)
+-                                // We already emptied, so just append
+-                                dummyOfficers.forEach(officer => {
+-                                    const newOption = new Option(officer.name, officer.id, false, false);
+-                                    dropdown.append(newOption);
+-                                });
+-                                dropdown.trigger('change.select2');
+-                            });
+-                        }
+                     }
+ 
+                     ,
+@@ -2814,7 +2772,7 @@
+         }
+ 
+         // Initial Fetch
+-        // fetchCenterCreditOfficers(userBranchId); // Disabled in favor of direct Customer Search
++        fetchCenterCreditOfficers(userBranchId);
+ 
+         // -----------------------------------------
+         // Add Route Modal Logic

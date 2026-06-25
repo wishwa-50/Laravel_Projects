@@ -1,0 +1,31 @@
+{
+    "name": "nwidart/businessloan",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\BusinessLoan\\": "",
+            "Modules\\BusinessLoan\\App\\": "app/",
+            "Modules\\BusinessLoan\\Database\\Factories\\": "database/factories/",
+            "Modules\\BusinessLoan\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\BusinessLoan\\Tests\\": "tests/"
+        }
+    }
+}

@@ -1,0 +1,9 @@
+[
+  { "main_category_type_id": "2", "name": "Assets", "code": "01" },
+  { "main_category_type_id": "2", "name": "Liabilities", "code": "02" },
+  { "main_category_type_id": "2", "name": "Equity", "code": "03" },
+  { "main_category_type_id": "1", "name": "Revenue", "code": "04" },
+  { "main_category_type_id": "1", "name": "Expenses", "code": "05" },
+  { "main_category_type_id": "3", "name": "Inter Branch", "code": "06" },
+  { "main_category_type_id": "3", "name": "Pnl", "code": "07" }
+]

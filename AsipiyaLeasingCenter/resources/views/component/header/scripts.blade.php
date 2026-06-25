@@ -1,0 +1,1046 @@
+{{-- jQuery - LOADED VIA VITE --}}
+{{-- <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script> --}}
+{{-- Bootstrap Bundle (includes Popper) - LOADED VIA VITE AS WELL. REMOVING FROM HERE TO PREVENT CONFLICTS. --}}
+{{-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> --}}
+{{-- Select2 JS (Note: Also bundled via Vite in app.js, but keeping here for legacy script compatibility as a fallback or if not using Vite) --}}
+{{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script> --}}
+
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.bootstrap5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+
+<script>
+    // Make all settings globally available
+    window.APP_SETTINGS = @json(config('app.settings', []));
+</script>
+
+<script>
+    $(document).ready(function() {
+        /**
+         * Global Select2 Initialization
+         * Initializes any element with .select2 class
+         */
+        window.initGlobalSelect2 = function(context) {
+            const selector = '.select2';
+            const targets = context ? $(context).find(selector) : $(selector);
+
+            targets.each(function() {
+                const $el = $(this);
+
+                // CRITICAL: Prevent double dropdowns by destroying existing instance first
+                if ($el.hasClass('select2-hidden-accessible') && typeof $el.select2 === 'function') {
+                    $el.select2('destroy');
+                }
+
+                // If select2 is not a function, skip this element to prevent JS fatal error
+                if (typeof $el.select2 !== 'function') {
+                    console.warn('Select2 is not a function on this element:', this);
+                    return;
+                }
+
+                // Default options
+                const options = {
+                    width: $el.data('width') || '100%',
+                    placeholder: $el.attr('placeholder') || $el.data('placeholder') || 'Select an option',
+                    allowClear: true,
+                    dropdownAutoWidth: false // Fix: prevent dropdown from stretching beyond container
+                };
+
+                // Handle single select placeholder/clear requirement
+                if (!$el.prop('multiple')) {
+                    const hasEmptyOption = $el.find('option[value=""]').length > 0 || $el.find('option:not([value])').length > 0;
+                    if (!hasEmptyOption) {
+                        options.allowClear = false;
+                    }
+                }
+
+                // AJAX Support
+                const ajaxUrl = $el.data('ajax-url');
+                if (ajaxUrl) {
+                    options.ajax = {
+                        url: ajaxUrl,
+                        dataType: 'json',
+                        delay: 250,
+                        data: function(params) {
+                            const query = {
+                                term: params.term
+                            };
+                            // Optional: Pass route_id if selector provided
+                            const routeSelector = $el.data('route-id-selector');
+                            if (routeSelector) {
+                                query.route_id = $(routeSelector).val();
+                            }
+
+                            // EXTRA: Pass excluded IDs if attribute exists
+                            const excludeIds = $el.attr('data-exclude-ids');
+                            if (excludeIds) {
+                                query.exclude = excludeIds;
+                            }
+
+                            // EXTRA: Pass any additional data-ajax-extra-params (JSON string)
+                            const extraParams = $el.data('ajax-extra-params');
+                            if (extraParams) {
+                                try {
+                                    const parsed = typeof extraParams === 'string' ? JSON.parse(extraParams) : extraParams;
+                                    $.extend(query, parsed);
+                                } catch (e) {
+                                    console.warn('Failed to parse extraParams:', extraParams, e);
+                                }
+                            }
+                            return query;
+                        },
+                        processResults: function(data) {
+                            // Backend might return status/creditOfficers wrapper
+                            const items = data.creditOfficers || data.results || data;
+
+                            return {
+                                results: $.map(items, function(item) {
+                                    // Handle different ID keys (id, idUser, etc.)
+                                    const id = item.id || item.idUser || item.id_user;
+
+                                    // Custom text formatting if needed, or default
+                                    let text = item.text || item.full_name || item.name || item.first_name || '';
+                                    if (item.first_name && item.last_name) {
+                                        text = `${item.first_name} ${item.last_name}`;
+                                    }
+                                    if (item.customer_code) {
+                                        text += ` | ${item.customer_code}`;
+                                    }
+                                    if (item.new_nic) {
+                                        text += ` | ${item.new_nic}`;
+                                    }
+
+                                    return {
+                                        id: id,
+                                        text: text
+                                    };
+                                })
+                            };
+                        },
+                        cache: true
+                    };
+                    options.minimumInputLength = $el.data('min-length') || 0;
+                }
+
+                // Handle Bootstrap Modals: Ensure dropdown is inside the modal to fix z-index and focus
+                const $modal = $el.closest('.modal');
+                if ($modal.length) {
+                    options.dropdownParent = $modal.find('.modal-content').length ? $modal.find('.modal-content') : $modal;
+                }
+
+                // Handle Sticky Headers: Ensure dropdown follows the header on scroll
+                const $stickyHeader = $el.closest('.sticky-flow-header');
+                if ($stickyHeader.length) {
+                    options.dropdownParent = $stickyHeader;
+                }
+
+                try {
+                    $el.select2(options);
+
+                    // Fix for visual glitch where dropdown might have incorrect width on init
+                    $el.on('select2:open', function() {
+                        // Focus the search field within the opened dropdown
+                        setTimeout(() => {
+                            const searchField = document.querySelector('.select2-container--open .select2-search__field');
+                            if (searchField) searchField.focus();
+                        }, 50);
+                    });
+                } catch (e) {
+                    console.warn('Select2 init failed for:', $el, e);
+                }
+            });
+        };
+
+        // Run on page load
+        initGlobalSelect2();
+
+        // Re-run when modals are shown to catch any dynamic content/render issues
+        // Use a small delay to ensure content is rendered
+        $(document).on('shown.bs.modal', '.modal', function() {
+            initGlobalSelect2(this);
+        });
+    });
+</script>
+
+
+
+<script>
+    let globalTargetInput = null;
+    let globalStream = null;
+    let currentFacingMode = 'user'; // Default
+
+    function openGlobalCamera(targetInputSelector) {
+        if (targetInputSelector) {
+            globalTargetInput = document.querySelector(targetInputSelector);
+        }
+        const video = document.getElementById('globalVideo');
+        $('#globalCameraModal').modal('show');
+
+        // Start stream when modal opens
+        startCameraStream();
+    }
+
+    function startCameraStream() {
+        const video = document.getElementById('globalVideo');
+
+        // Stop existing
+        if (globalStream) {
+            globalStream.getTracks().forEach(track => track.stop());
+        }
+
+        const constraints = {
+            video: {
+                facingMode: {
+                    ideal: currentFacingMode
+                }
+            }
+        };
+
+        navigator.mediaDevices.getUserMedia(constraints)
+            .then(stream => {
+                globalStream = stream;
+                video.srcObject = stream;
+            })
+            .catch(err => {
+                console.warn("Camera access error:", err);
+                if (currentFacingMode === 'environment') {
+                    // Fallback check
+                    currentFacingMode = 'user';
+                    startCameraStream(); // Retry with user
+                } else {
+                    Swal.fire('Error', 'Unable to access camera: ' + err.message, 'error');
+                }
+            });
+    }
+
+    function toggleCameraFacing() {
+        currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+        startCameraStream();
+    }
+
+    function captureGlobalImage() {
+        const video = document.getElementById('globalVideo');
+        const canvas = document.getElementById('globalCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Capture Square Crop from Center
+        const size = Math.min(video.videoWidth, video.videoHeight);
+        const startX = (video.videoWidth - size) / 2;
+        const startY = (video.videoHeight - size) / 2;
+
+        canvas.width = size;
+        canvas.height = size;
+
+        ctx.drawImage(video, startX, startY, size, size, 0, 0, size, size);
+
+        // Compress slightly to JPEG for smaller file size, or keep PNG
+        const imageData = canvas.toDataURL("image/jpeg", 0.9);
+
+        // Stop camera
+        closeGlobalCamera();
+        $('#globalCameraModal').modal('hide');
+
+        // Convert base64 to File and attach to target file input
+        fetch(imageData)
+            .then(res => res.blob())
+            .then(blob => {
+                const file = new File([blob], `capture_${Date.now()}.jpg`, {
+                    type: "image/jpeg"
+                });
+
+                if (globalTargetInput) {
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.items.add(file);
+                    globalTargetInput.files = dataTransfer.files;
+                    // Trigger change event so any listeners (like image previews) receive it
+                    globalTargetInput.dispatchEvent(new Event('change', {
+                        bubbles: true
+                    }));
+                }
+            });
+    }
+
+    function closeGlobalCamera() {
+        if (globalStream) {
+            globalStream.getTracks().forEach(track => track.stop());
+            globalStream = null;
+        }
+    }
+</script>
+
+<script>
+    function validateContactNumber(event) {
+        var charCode = event.which || event.keyCode;
+        // Check if the pressed key is a digit (0-9) or a special key like backspace or delete
+        if (charCode < 48 || charCode > 57) {
+            event.preventDefault();
+        }
+    }
+</script>
+
+<script>
+    let timer;
+    let timeoutMinutes = 60; // 1 hour
+
+    const resetTimer = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            let countdown = 10; // 10 seconds countdown
+            const interval = setInterval(() => {
+                if (countdown === 0) {
+                    clearInterval(interval);
+                    window.location.href = "{{ route('user.logout') }}";
+                } else {
+                    Swal.update({
+                        html: `You will be logged out in <b>${countdown}</b> seconds due to inactivity.`,
+                    });
+                }
+                countdown--;
+            }, 1000);
+
+            Swal.fire({
+                title: 'Inactivity Detected',
+                html: `You will be logged out in <b>10</b> seconds due to inactivity.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Stay Logged In',
+                cancelButtonText: 'Logout Now',
+                reverseButtons: true,
+                didOpen: () => {
+                    Swal.showLoading();
+                },
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    clearInterval(interval);
+                    resetTimer();
+                } else {
+                    clearInterval(interval);
+                    window.location.href = "{{ route('user.logout') }}";
+                }
+            });
+        }, timeoutMinutes * 60 * 1000);
+    };
+
+    window.onload = resetTimer;
+    document.onmousemove = resetTimer;
+    document.onkeypress = resetTimer;
+</script>
+
+<script>
+    $(document).ready(function() {
+        $(document).on('click', '.branch-option', function(e) {
+            e.preventDefault();
+
+            const branchId = $(this).data('branch-id');
+            const branchName = $(this).data('branch-name');
+
+            $('.branch-text').text(branchName);
+
+            $.ajax({
+                url: "/update-branch",
+                type: "POST",
+                data: {
+                    branch_id: branchId,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(response) {
+                    if (response.success) {
+                        window.location.href = '/';
+                    } else {
+                        Swal?.fire?.('Oops', response.message || 'Failed to update branch.', 'error');
+                    }
+                },
+                error: function() {
+                    Swal?.fire?.('Error!', 'Failed to update branch.', 'error');
+                }
+            });
+        });
+    });
+</script>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        function updateTime() {
+            var now = new Date();
+
+            // Day Name (e.g. Saturday)
+            var dayOptions = {
+                weekday: 'long'
+            };
+            var dayName = now.toLocaleDateString('en-US', dayOptions);
+
+            // Date (e.g. 27 December 2025)
+            var dateOptions = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            };
+            var formattedDate = now.toLocaleDateString('en-US', dateOptions);
+
+            if (document.getElementById('modern-day')) {
+                document.getElementById('modern-day').innerText = dayName;
+            }
+            if (document.getElementById('modern-date')) {
+                document.getElementById('modern-date').innerText = formattedDate;
+            }
+        }
+
+        updateTime();
+        setInterval(updateTime, 60000);
+    });
+</script>
+
+
+
+<script>
+    // Function to update the Grand Total
+    function updateGrandTotal() {
+        let grandTotal = 0;
+        $("#modalTableBody tr").each(function() {
+            let total = parseFloat($(this).find(".total-amount").text()) || 0;
+            grandTotal += total;
+        });
+        $("#grandTotal").text(grandTotal.toFixed(2));
+    }
+
+    // Add to Table Button Click
+    $("#addToTable").click(function() {
+        let amount = parseFloat($("#amount").val());
+        let quantity = parseInt($("#quantity").val());
+
+        if (!amount || !quantity || amount <= 0 || quantity <= 0) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Invalid Input',
+                text: 'Please select a valid amount and quantity.',
+            });
+            return;
+        }
+
+        let totalAmount = amount * quantity;
+        let existingRow = $("#modalTableBody").find(`tr[data-amount='${amount}']`);
+
+        if (existingRow.length > 0) {
+            // Update existing row
+            let existingQuantity = parseInt(existingRow.find(".quantity").text());
+            let newQuantity = existingQuantity + quantity;
+            let newTotal = amount * newQuantity;
+
+            existingRow.find(".quantity").text(newQuantity);
+            existingRow.find(".total-amount").text(newTotal.toFixed(2));
+
+            Swal.fire({
+                icon: 'info',
+                title: 'Entry Updated',
+                text: `Updated quantity for amount ${amount}`,
+            });
+        } else {
+            // Add new row
+            let rowCount = $("#modalTableBody tr").length + 1;
+
+            $("#modalTableBody").append(`
+            <tr data-amount="${amount}">
+                <td>${rowCount}</td>
+                <td class="amount">${amount}</td>
+                <td class="quantity">${quantity}</td>
+                <td class="total-amount">${totalAmount.toFixed(2)}</td>
+                <td><button class="btn btn-danger btn-sm remove-entry">Remove</button></td>
+            </tr>
+        `);
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Entry Added',
+                text: `Amount: ${amount}, Quantity: ${quantity}`,
+            });
+        }
+
+        updateGrandTotal();
+        $("#amount").val('');
+        $("#quantity").val('');
+    });
+
+    // Handle Remove Entry button
+    $(document).on('click', '.remove-entry', function() {
+        $(this).closest('tr').remove();
+        updateGrandTotal();
+    });
+    $(document).ready(function() {
+        $("#cashierStartModal").on('show.bs.modal', function() {
+            loadSavedPlotEntries();
+        });
+
+        $("#dayEndModal").on('show.bs.modal', function() {
+            $.ajax({
+                url: '/cashier/day-end-data',
+                method: 'GET',
+                success: function(response) {
+                    $("#plotAmount").val(response.startingCash.toFixed(2));
+
+
+                    // Inside AJAX success of #dayEndModal
+                    let cashInBody = $("#cashInTableBody").empty();
+                    response.cashIn.forEach((item, i) => {
+                        cashInBody.append(`
+        <tr>
+            <td>${i + 1}</td>
+            <td>${item.Date_Time}</td>
+            <td>${item.Type}</td>
+            <td>${item.Description}</td>
+            <td>${parseFloat(item.Debit).toFixed(2)}</td>
+        </tr>
+    `);
+                    });
+
+                    let cashOutBody = $("#cashOutTableBody").empty();
+                    response.cashOut.forEach((item, i) => {
+                        cashOutBody.append(`
+        <tr>
+            <td>${i + 1}</td>
+            <td>${item.Date_Time}</td>
+            <td>${item.Type}</td>
+            <td>${item.Description}</td>
+            <td>${parseFloat(item.Credit).toFixed(2)}</td>
+        </tr>
+    `);
+                    });
+
+
+
+
+
+
+                    $("#totalIncome").text(response.totalIncome.toFixed(2));
+                    $("#totalExpenses").text(response.totalExpenses.toFixed(2));
+                    $("#balanceAmount").val(response.balanceAmount.toFixed(2));
+
+
+                    updateCashDrawerTotals(); // Reset drawer totals if needed
+                },
+                error: function() {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error loading data',
+                        text: 'Could not fetch day end data.'
+                    });
+                }
+            });
+        });
+        $("#dayEndModal").on('show.bs.modal', function() {
+            $.ajax({
+                url: '/cashier/get-saved-day-end',
+                method: 'GET',
+                success: function(res) {
+
+                    // Set summary fields
+                    $("#plotAmount").val(parseFloat(res.startingCash).toFixed(2));
+                    $("#totalIncome").text(parseFloat(res.totalIncome).toFixed(2));
+                    $("#totalExpenses").text(parseFloat(res.totalExpenses).toFixed(2));
+                    $("#balanceAmount").val(parseFloat(res.balanceAmount).toFixed(2));
+
+                    // Inside success callback for /cashier/get-saved-day-end
+                    let cashInBody = $("#cashInTableBody").empty();
+                    res.cashIn.forEach((item, i) => {
+                        cashInBody.append(`
+        <tr>
+            <td>${i + 1}</td>
+            <td>${item.Date_Time}</td>
+            <td>${item.Type}</td>
+            <td>${item.Description}</td>
+            <td>${parseFloat(item.Debit).toFixed(2)}</td>
+        </tr>
+    `);
+                    });
+
+                    let cashOutBody = $("#cashOutTableBody").empty();
+                    res.cashOut.forEach((item, i) => {
+                        cashOutBody.append(`
+        <tr>
+            <td>${i + 1}</td>
+            <td>${item.Date_Time}</td>
+            <td>${item.Type}</td>
+            <td>${item.Description}</td>
+            <td>${parseFloat(item.Credit).toFixed(2)}</td>
+        </tr>
+    `);
+                    });
+
+
+                    // Cash drawer entries
+                    $("#cashDrawerTableBody").empty();
+                    res.cashDrawerEntries.forEach((entry, index) => {
+                        $("#cashDrawerTableBody").append(`
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td class="cash-amt">${parseFloat(entry.denomination)}</td>
+                        <td class="cash-qty">${parseInt(entry.quantity)}</td>
+                        <td class="cash-total">${parseFloat(entry.total_amount).toFixed(2)}</td>
+                        <td></td> <!-- Empty cell (no Remove button) -->
+                    </tr>
+                `);
+                    });
+
+                    // Totals
+                    $("#totalCashDrawer").text(parseFloat(res.savedData.cash_drawer_total).toFixed(2));
+                    $("#balanceDifference").text(parseFloat(res.savedData.balance_difference).toFixed(2));
+
+                    // Disable inputs if already saved
+                    if (res.dayEndExists) {
+                        $("#cashDrawerForm :input").prop("disabled", true);
+                        $("#saveDayEnd").prop("disabled", true);
+                        $("#addCashToTable").prop("disabled", true);
+                    } else {
+                        $("#cashDrawerForm :input").prop("disabled", false);
+                        $("#saveDayEnd").prop("disabled", false);
+                        $("#addCashToTable").prop("disabled", false);
+                    }
+                },
+                error: function() {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Failed to load Day End data.'
+                    });
+                }
+            });
+        });
+
+    });
+
+
+
+    $("#saveEntries").click(function() {
+        let entries = [];
+
+        $("#modalTableBody tr").each(function() {
+            let amount = parseFloat($(this).find(".amount").text());
+            let quantity = parseInt($(this).find(".quantity").text());
+            let total = parseFloat($(this).find(".total-amount").text());
+
+            entries.push({
+                amount: amount, // backend expects this as the denomination
+                quantity: quantity, // qty
+                totalAmount: total // calculated amount = denomination * quantity
+            });
+        });
+
+        if (entries.length === 0) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'No Data',
+                text: 'Please add at least one entry before saving.',
+            });
+            return;
+        }
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You are about to save the entries.",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, save it!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '/save-cashier-data',
+                    method: 'POST',
+                    data: {
+                        entries: entries,
+                        grandTotal: parseFloat($("#grandTotal").text()),
+                        _token: "{{ csrf_token() }}"
+                    },
+                    success: function(response) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Success',
+                            text: response.message
+                        });
+                        loadSavedPlotEntries();
+                    },
+                    error: function(xhr) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: xhr.responseJSON?.message || 'An error occurred while saving.'
+                        });
+                    }
+                });
+            }
+        });
+    });
+
+    function loadSavedPlotEntries() {
+        $.ajax({
+            url: '/get-today-cashier-data',
+            method: 'GET',
+            success: function(response) {
+                let tableBody = $("#modalTableBody");
+                tableBody.empty();
+
+                let grandTotal = 0;
+
+                response.entries.forEach((entry, index) => {
+                    let amount = parseFloat(entry.money);
+                    let qty = parseInt(entry.qty);
+                    let total = parseFloat(entry.amount);
+
+                    grandTotal += total;
+
+                    tableBody.append(`
+                    <tr data-amount="${amount}">
+                        <td>${index + 1}</td>
+                        <td class="amount">${amount}</td>
+                        <td class="quantity">${qty}</td>
+                        <td class="total-amount">${total.toFixed(2)}</td>
+                        <td><button class="btn btn-danger btn-sm remove-entry">Remove</button></td>
+                    </tr>
+                `);
+                });
+
+                $("#grandTotal").text(grandTotal.toFixed(2));
+                // Disable save/add buttons if finalized
+                if (response.isFinalized) {
+                    $("#saveEntries").prop("disabled", true);
+                    $("#addToTable").prop("disabled", true);
+                    $("#amount, #quantity").prop("disabled", true);
+                    $("#modalTableBody .remove-entry").prop("disabled", true); // ✅ Disable buttons instead of removing
+                } else {
+                    $("#saveEntries").prop("disabled", false);
+                    $("#addToTable").prop("disabled", false);
+                    $("#amount, #quantity").prop("disabled", false);
+                }
+            },
+            error: function() {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Could not load saved entries.'
+                });
+            }
+        });
+    }
+
+
+    $("#printDayStartReport").click(function() {
+        let tableClone = $("#modalTableBody").closest("table").clone();
+
+        // Remove the last column (Action) in both header and body
+        tableClone.find("thead tr th:last-child").remove();
+        tableClone.find("tbody tr").each(function() {
+            $(this).find("td:last-child").remove();
+        });
+
+        // Get current date and time
+        const now = new Date();
+        const dateStr = now.toLocaleDateString();
+        const timeStr = now.toLocaleTimeString();
+
+        // Get user name from Laravel session
+        const userName = `{{ session('Full_Name') }}`;
+        const branchName = `{{ session('branch_name') }}`;
+
+        let printWindow = window.open('', '', 'height=600,width=800');
+        printWindow.document.write('<html><head><title>Day Start Report</title>');
+        printWindow.document.write('<style>table { width: 100%; border-collapse: collapse; } th, td { padding: 8px; border: 1px solid #ccc; }</style>');
+        printWindow.document.write('</head><body>');
+        printWindow.document.write('<h3>Day Start Report</h3>');
+        printWindow.document.write(`<p><strong>User:</strong> ${userName}</p>`);
+        printWindow.document.write(`<p><strong>Branch:</strong> ${branchName}</p>`);
+        printWindow.document.write(`<p><strong>Date:</strong> ${dateStr} <strong>Time:</strong> ${timeStr}</p>`);
+        printWindow.document.write(tableClone.prop('outerHTML'));
+        printWindow.document.write('<h4>Total: ' + $("#grandTotal").text() + '</h4>');
+        printWindow.document.write('</body></html>');
+
+        printWindow.document.close();
+        printWindow.focus();
+        printWindow.print();
+    });
+
+
+
+    $("#addCashToTable").click(function() {
+        let amount = parseFloat($("#cashAmount").val());
+        let quantity = parseInt($("#cashQuantity").val());
+
+        if (!amount || !quantity || amount <= 0 || quantity <= 0) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Invalid Input',
+                text: 'Please enter valid denomination and quantity.',
+            });
+            return;
+        }
+
+        let total = amount * quantity;
+        let existingRow = $("#cashDrawerTableBody").find(`tr[data-amount='${amount}']`);
+
+        if (existingRow.length > 0) {
+            let existingQty = parseInt(existingRow.find(".cash-qty").text());
+            let newQty = existingQty + quantity;
+            let newTotal = amount * newQty;
+
+            existingRow.find(".cash-qty").text(newQty);
+            existingRow.find(".cash-total").text(newTotal.toFixed(2));
+        } else {
+            let rowCount = $("#cashDrawerTableBody tr").length + 1;
+
+            $("#cashDrawerTableBody").append(`
+            <tr data-amount="${amount}">
+                <td>${rowCount}</td>
+                <td class="cash-amt">${amount}</td>
+                <td class="cash-qty">${quantity}</td>
+                <td class="cash-total">${total.toFixed(2)}</td>
+                <td><button class="btn btn-danger btn-sm remove-cash-row">Remove</button></td>
+            </tr>
+        `);
+        }
+
+        updateCashDrawerTotals();
+
+        $("#cashAmount").val('');
+        $("#cashQuantity").val('');
+    });
+
+    function updateCashDrawerTotals() {
+        let total = 0;
+        $("#cashDrawerTableBody tr").each(function() {
+            let rowTotal = parseFloat($(this).find(".cash-total").text()) || 0;
+            total += rowTotal;
+        });
+        $("#totalCashDrawer").text(total.toFixed(2));
+
+        let balanceAmount = parseFloat($("#balanceAmount").val()) || 0;
+        let difference = balanceAmount - total;
+        $("#balanceDifference").text(difference.toFixed(2));
+    }
+
+
+    $(document).on('click', '.remove-cash-row', function() {
+        $(this).closest('tr').remove();
+        updateCashDrawerTotals();
+    });
+
+    $("#saveDayEnd").click(function() {
+        let startingCash = parseFloat($("#plotAmount").val());
+        let totalIncome = parseFloat($("#totalIncome").text());
+        let totalExpense = parseFloat($("#totalExpenses").text());
+        let balanceAmount = parseFloat($("#balanceAmount").val());
+        let cashDrawerTotal = parseFloat($("#totalCashDrawer").text());
+        let balanceDifference = parseFloat($("#balanceDifference").text());
+
+
+        if (balanceDifference != 0) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Unbalanced Cash Drawer',
+                html: `Balance Difference must be <b>0.00</b> to save the Day End.<br><br>
+                   Current Difference: <strong style="color:red;">${balanceDifference.toFixed(2)}</strong>`,
+            });
+            return; // ❌ Stop further execution
+        }
+
+
+        let drawerEntries = [];
+
+        $("#cashDrawerTableBody tr").each(function() {
+            drawerEntries.push({
+                denomination: parseFloat($(this).find(".cash-amt").text()),
+                quantity: parseInt($(this).find(".cash-qty").text()),
+                total_amount: parseFloat($(this).find(".cash-total").text())
+            });
+        });
+
+
+        $.ajax({
+            url: '/cashier/bank-list',
+            method: 'GET',
+            success: function(banks) {
+                let selectOptions = banks.map(bank =>
+                    `<option value="${bank.Idbank}">${bank.Bank_Name} - ${bank.Account_Name}</option>`
+                ).join('');
+
+                Swal.fire({
+                    title: 'Select Bank to Deposit',
+                    html: `
+                <label>Select a bank account to deposit:</label>
+                <select id="swal-bank-select" class="form-control mt-2">
+                    <option value="">-- Select Bank --</option>
+                    ${selectOptions}
+                </select>
+            `,
+                    showCancelButton: true,
+                    confirmButtonText: 'Save Day End',
+                    preConfirm: () => {
+                        const selectedBankId = $('#swal-bank-select').val();
+                        if (!selectedBankId) {
+                            Swal.showValidationMessage('Please select a bank account.');
+                        }
+                        return selectedBankId;
+                    }
+                }).then(result => {
+                    if (result.isConfirmed) {
+                        let selectedBankId = result.value;
+
+                        $.ajax({
+                            url: '/cashier/save-day-end',
+                            method: 'POST',
+                            data: {
+                                starting_cash: startingCash,
+                                total_income: totalIncome,
+                                total_expense: totalExpense,
+                                balance_amount: balanceAmount,
+                                cash_drawer_total: cashDrawerTotal,
+                                balance_difference: balanceDifference,
+                                selected_bank_id: selectedBankId,
+                                cash_drawer_entries: drawerEntries,
+                                _token: "{{ csrf_token() }}"
+                            },
+                            success: function(res) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Saved',
+                                    text: res.message
+                                });
+                                $("#saveDayEnd").prop('disabled', true);
+                            },
+                            error: function(xhr) {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error',
+                                    text: xhr.responseJSON?.message || 'Failed to save day end.'
+                                });
+                            }
+                        });
+                    }
+                });
+            },
+            error: function() {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Could not load bank list.'
+                });
+            }
+        });
+
+    });
+
+
+    $("#printDayEndReport").click(function() {
+        const printWindow = window.open('', '', 'height=700,width=900');
+        const incomeRows = $("#cashInTableBody").html();
+        const expenseRows = $("#cashOutTableBody").html();
+        const drawerRows = $("#cashDrawerTableBody").html();
+
+        const html = `
+        <html>
+        <head>
+            <title>Day End Summary</title>
+            <style>
+                body { font-family: Arial; margin: 20px; }
+                table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+                th, td { border: 1px solid #000; padding: 6px; text-align: left; }
+                h2, h4 { margin: 10px 0; }
+            </style>
+        </head>
+        <body>
+            <h2>📋 Day End Summary - ${new Date().toLocaleDateString()}</h2>
+            <h4>Branch: {{ session('branch_name') }}</h4>
+
+            <h4>Starting Cash: ${$("#plotAmount").val()}</h4>
+            <h4>Total Income: ${$("#totalIncome").text()}</h4>
+            <h4>Total Expenses: ${$("#totalExpenses").text()}</h4>
+            <h4>Balance Amount: ${$("#balanceAmount").val()}</h4>
+
+            <h3>Other Incomes</h3>
+            <table>
+                <thead><tr><th>#</th><th>Date</th><th>Type</th><th>Description</th><th>Amount</th></tr></thead>
+                <tbody>${incomeRows}</tbody>
+            </table>
+
+            <h3>Other Expenses</h3>
+            <table>
+                <thead><tr><th>#</th><th>Date</th><th>Type</th><th>Description</th><th>Amount</th></tr></thead>
+                <tbody>${expenseRows}</tbody>
+            </table>
+
+            <h3>Cash Drawer</h3>
+            <table>
+                <thead><tr><th>#</th><th>Denomination</th><th>Qty</th><th>Total</th><th></th></tr></thead>
+                <tbody>${drawerRows.replace(/<td>.*Remove.*<\/td>/g, '')}</tbody>
+            </table>
+
+            <h4>Total Cash Drawer Balance: ${$("#totalCashDrawer").text()}</h4>
+            <h4 style="color: red;">Balance Difference: ${$("#balanceDifference").text()}</h4>
+        </body>
+        </html>
+    `;
+
+        printWindow.document.write(html);
+        printWindow.document.close();
+        printWindow.focus();
+        printWindow.print();
+    });
+</script>
+
+
+
+{{-- Theme Switcher Logic --}}
+<script>
+    (function() {
+        // Apply saved theme immediately to prevent flash
+        var savedMode = sessionStorage.getItem("data-layout-mode");
+        if (savedMode === "dark") {
+            document.documentElement.setAttribute("data-layout-mode", "dark");
+            document.documentElement.setAttribute("data-bs-theme", "dark");
+        }
+    })();
+
+    document.addEventListener("DOMContentLoaded", function() {
+        var themeToggleBtn = document.getElementById("light-dark-mode");
+
+        if (themeToggleBtn) {
+            var themeIcon = themeToggleBtn.querySelector("i");
+
+            // Function to update icon
+            function updateThemeIcon(mode) {
+                if (mode === "dark") {
+                    themeIcon.classList.remove("ri-moon-line");
+                    themeIcon.classList.add("ri-sun-line");
+                } else {
+                    themeIcon.classList.remove("ri-sun-line");
+                    themeIcon.classList.add("ri-moon-line");
+                }
+            }
+
+            // Check current status on load
+            var currentMode = document.documentElement.getAttribute("data-layout-mode");
+            updateThemeIcon(currentMode);
+
+            // Click Handler
+            themeToggleBtn.addEventListener("click", function() {
+                var current = document.documentElement.getAttribute("data-layout-mode");
+                var newMode = current === "dark" ? "light" : "dark";
+
+                // Update attributes
+                document.documentElement.setAttribute("data-layout-mode", newMode);
+                document.documentElement.setAttribute("data-bs-theme", newMode);
+
+                // Save to storage
+                sessionStorage.setItem("data-layout-mode", newMode);
+                sessionStorage.setItem("data-bs-theme", newMode);
+
+                // Update Icon
+                updateThemeIcon(newMode);
+            });
+        }
+    });
+</script>

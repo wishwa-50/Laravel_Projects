@@ -1,0 +1,48 @@
+name: Docker SSH Deployment
+
+on:
+  push:
+    branches:
+      - new-development-mvc # The branch you are currently working on
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy to DigitalOcean via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOST }}
+          username: root
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }} # Added for your encrypted key
+          script: |
+          
+            cd /var/www/asipiya-micro-finance
+            
+            # Ensure we are in the right place for Git
+            # If your .git folder is in the root, remove the 'cd src'
+            cd src 
+
+            echo "Current directory: $(pwd)"
+            
+            # 1. Clean up any local friction
+            git reset --hard
+            
+            # 2. Pull latest code
+            # Note: Ensure the server has an SSH key added to GitHub Deploy Keys
+            git pull origin new-development-mvc
+            
+            # 3. Rebuild
+            cd ..
+            docker compose up -d --build
+            
+            # 4. Laravel Tasks
+            docker exec asipiya_app php artisan migrate --force
+            docker exec asipiya_app php artisan o:c
+
+            # 5. Clean up old images to save disk space
+            docker image prune -f

@@ -1,0 +1,6 @@
+{
+    "postman.settings.dotenv-detection-notification-visibility": false,
+    "conventionalCommits.scopes": [
+        "I have fixed the z-index issue where the branch dropdown was appearing behind the \"Create Product\" header."
+    ]
+}

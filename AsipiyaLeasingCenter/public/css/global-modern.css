@@ -1,0 +1,197 @@
+:root {
+  /* Stripe-inspired Color Palette */
+  --asipiya-bg: #f8fafc;
+  --asipiya-primary: #4f46e5;
+  --asipiya-primary-hover: #4338ca;
+  --asipiya-primary-soft: rgba(79, 70, 229, 0.08);
+  --asipiya-slate-50: #f8fafc;
+  --asipiya-slate-100: #f1f5f9;
+  --asipiya-slate-200: #e2e8f0;
+  --asipiya-slate-400: #94a3b8;
+  --asipiya-slate-600: #475569;
+  --asipiya-slate-800: #1e293b;
+
+  --success-green: #10b981;
+  --warning-amber: #f59e0b;
+  --danger-red: #ef4444;
+  --tz-heading-color: #000000;
+
+  /* Modern Radius & Shadows */
+  --card-radius: 12px;
+  --button-radius: 8px;
+  --card-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --card-shadow-hover:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  --transition-speed: 150ms;
+}
+
+body {
+  background-color: var(--asipiya-bg);
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--asipiya-slate-800);
+  font-weight: 500 !important; /* Slightly bolder base weight for the entire UI */
+}
+
+/* --- Hyper-Aggressive Global Bold Styling --- */
+h1, h2, h3, h4, h5, h6, 
+.card-title, .modal-title, .section-header, .sub-section-header, 
+.fw-bold, .stepper-label, .profile-avatar-wrapper {
+  color: var(--tz-heading-color) !important;
+  font-weight: 800 !important; /* Ultra-heavy weight for primary titles */
+}
+
+label, .form-label, .form-label-modern,
+th, td, .info-label, 
+.rt-kv-label, .rt-kv-value, 
+.lbl, .info-value, .kv-label, .kv-value,
+.btn, .form-control, .form-select, .select2-selection__rendered, 
+.nav-link, .dropdown-item, .text-uppercase, .breadcrumb-item, .badge {
+  font-weight: 700 !important; /* Strong weight for all other text */
+}
+
+/* Enhancing contrast for gray text to make bolding more evident */
+.text-muted, .form-label-modern, .rt-kv-label, .section-subtitle {
+  color: #334155 !important; /* Darker slate/gray for better visibility */
+}
+
+/* --- Content Page Layout --- */
+.content-page {
+  background-color: rgba(0, 0, 0, 0.1) !important; /* #0000001a */
+}
+
+/* --- Premium Card Styles --- */
+.card, .card-modern {
+  background: #ffffff;
+  border: 1px solid var(--asipiya-slate-200);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 2rem;
+  padding: 1.5rem !important;
+  transition: all var(--transition-speed) ease;
+  overflow: hidden;
+}
+
+.card-modern:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* --- Typography & Section Headers --- */
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 0;
+  color: var(--asipiya-slate-800);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.section-subtitle {
+  font-size: 0.875rem;
+  color: var(--asipiya-slate-600);
+  font-weight: 400;
+  margin-top: 0.25rem;
+}
+
+.section-header i {
+  color: var(--asipiya-primary);
+  background: var(--asipiya-primary-soft);
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  margin-right: 12px;
+  font-size: 1.2rem;
+}
+
+/* --- Modern Form Layouts --- */
+.form-section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  background-color: var(--asipiya-slate-50);
+  padding: 1.5rem;
+  border-radius: var(--card-radius);
+  border: 1px solid var(--asipiya-slate-200);
+}
+
+/* --- Status Badges --- */
+.badge-modern {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.badge-active {
+  background: #d1fae5;
+  color: #065f46;
+}
+.badge-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+.badge-overdue {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* --- Table Styles --- */
+.modern-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.modern-table thead th {
+  position: sticky;
+  top: 0;
+  background-color: var(--asipiya-slate-50);
+  padding: 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--asipiya-slate-600);
+  border-bottom: 2px solid var(--asipiya-slate-200);
+  z-index: 10;
+}
+
+.modern-table tbody td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--asipiya-slate-100);
+  font-size: 0.875rem;
+  transition: background-color var(--transition-speed) ease;
+}
+
+.modern-table tbody tr:hover td {
+  background-color: var(--asipiya-slate-50);
+}
+
+.modern-table tbody tr:nth-child(even) td {
+  background-color: rgba(248, 250, 252, 0.5);
+}
+
+/* --- Progress Bars --- */
+.progress-modern {
+  height: 8px;
+  background-color: var(--asipiya-slate-200);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.progress-modern .progress-bar {
+  background-color: var(--asipiya-primary);
+  border-radius: 100px;
+}

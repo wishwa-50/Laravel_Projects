@@ -1,0 +1,10 @@
+########## Login
+#POST https://peoplescreditinvestment51.asipiya.com/api/login
+#Content-Type: application/json
+#
+#{ "email": "admin@gmail.com", "password": "123" }
+
+POST https://bsms.hutch.lk/api/login
+Content-Type: application/json
+
+{ "email": "finance.asipiya@gmail.com", "password": "Asipiya@hutch123" }

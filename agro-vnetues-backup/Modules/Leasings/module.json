@@ -1,0 +1,11 @@
+{
+    "name": "Leasings",
+    "alias": "leasings",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Leasings\\app\\Providers\\LeasingsServiceProvider"
+    ],
+    "files": []
+}

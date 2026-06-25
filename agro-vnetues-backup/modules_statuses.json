@@ -1,0 +1,15 @@
+{
+    "Admin": true,
+    "BusinessLoan": true,
+    "GroupLoan": true,
+    "Leasing": true,
+    "PersonalLoan": true,
+    "Pawning": true,
+    "Mortgage": true,
+    "Finance": true,
+    "Recovery": true,
+    "Customer": true,
+    "PersonalLoans": true,
+    "Leasings": true,
+    "Hr": true
+}

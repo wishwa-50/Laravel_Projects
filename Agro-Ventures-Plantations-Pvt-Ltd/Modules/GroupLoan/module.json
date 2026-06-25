@@ -1,0 +1,11 @@
+{
+    "name": "GroupLoan",
+    "alias": "grouploan",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\GroupLoan\\app\\Providers\\GroupLoanServiceProvider"
+    ],
+    "files": []
+}

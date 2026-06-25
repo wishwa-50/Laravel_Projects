@@ -1,0 +1,10 @@
+[
+  { "sub_category_id": "1", "name": "Loans Receivable", "code": "01010006" },
+  { "sub_category_id": "1", "name": "Interest Receivable", "code": "01010007" },
+  { "sub_category_id": "3", "name": "Overpayments", "code": "02010006" },
+  { "sub_category_id": "8", "name": "Loan Income", "code": "04010003" },
+  { "sub_category_id": "9", "name": "Penalty Charges", "code": "04020005" },
+  { "sub_category_id": "9", "name": "Member Savings", "code": "04020006" },
+  { "sub_category_id": "9", "name": "Fees & Charges", "code": "04020007" },
+  { "sub_category_id": "14", "name": "Loan Expenses", "code": "05050002" }
+]

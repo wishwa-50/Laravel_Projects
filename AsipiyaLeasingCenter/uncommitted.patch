@@ -1,0 +1,865 @@
+diff --git a/app/Http/Controllers/CustomerLoanController.php b/app/Http/Controllers/CustomerLoanController.php
+index 9526ab4..a5cd092 100755
+--- a/app/Http/Controllers/CustomerLoanController.php
++++ b/app/Http/Controllers/CustomerLoanController.php
+@@ -416,6 +416,59 @@ class CustomerLoanController extends UniversalApprovalController
+         return view('pages.CustomerLoans.create', compact('routes', 'products', 'centers', 'customers', 'lendingOfficers', 'creditOfficers', 'collectionDays'));
+     }
+ 
++    /**
++     * Show the test form for creating a new resource based on UI redesign.
++     */
++    public function testCreate()
++    {
++        $routes = Route::where('branch_id', session('branch_id'))->get();
++        $products = Product::with('product_has_items', 'required_documents', 'additional_charges')->get();
++        $centers = Center::whereHas('route', function ($q) {
++            $q->where('branch_id', session('branch_id'));
++        })->get();
++
++        $customers = Customer::where('branch_id', session('branch_id'))
++            ->get(['id', 'full_name', 'first_name', 'last_name', 'customer_code', 'new_nic', 'contact_no', 'acc_center_cus_id']);
++
++        $customers->each->append('external_data');
++
++        $customers->each(function ($c) {
++            $c->active_loans_count = CustomerLoan::where('customer_id', $c->id)
++                ->where('loan_status', 'Active')
++                ->count();
++            $c->append('external_data');
++        });
++
++        $lendingOfficersData = $this->accountCenterService->getSystemUsers();
++        $lendingOfficers = collect($lendingOfficersData)->map(function ($u) {
++            return (object) [
++                'id' => $u['idUser'] ?? null,
++                'Full_Name' => $u['full_name'] ?? 'N/A'
++            ];
++        });
++
++        $creditOfficersData = $this->accountCenterService->getBranchCreditOfficers(session('branch_id'));
++        $creditOfficers = collect($creditOfficersData['data'] ?? [])->map(function ($u) {
++            return (object) [
++                'id' => $u['idUser'] ?? null,
++                'Full_Name' => $u['full_name'] ?? 'N/A'
++            ];
++        });
++
++        $appSettings = AppSettings::first();
++        $collectionDays = [
++            'monday'    => $appSettings->collection_status_monday ?? 0,
++            'tuesday'   => $appSettings->collection_status_tuesday ?? 0,
++            'wednesday' => $appSettings->collection_status_wednesday ?? 0,
++            'thursday'  => $appSettings->collection_status_thursday ?? 0,
++            'friday'    => $appSettings->collection_status_friday ?? 0,
++            'saturday'  => $appSettings->collection_status_saturday ?? 0,
++            'sunday'    => $appSettings->collection_status_sunday ?? 0,
++        ];
++
++        return view('pages.CustomerLoans.test_create', compact('routes', 'products', 'centers', 'customers', 'lendingOfficers', 'creditOfficers', 'collectionDays'));
++    }
++
+ 
+     /**
+      * Search customers for loan creation.
+diff --git a/app/Http/Controllers/ProductController.php b/app/Http/Controllers/ProductController.php
+index 6c9ed05..c02a764 100755
+--- a/app/Http/Controllers/ProductController.php
++++ b/app/Http/Controllers/ProductController.php
+@@ -7,6 +7,7 @@ use App\Models\Product;
+ use Illuminate\Http\Request;
+ use Illuminate\Support\Facades\DB;
+ use App\Models\SettingsDocumentType;
++use App\Models\DisbursementChargesCategories;
+ use Exception;
+ 
+ class ProductController extends Controller
+@@ -104,7 +105,8 @@ class ProductController extends Controller
+     public function create()
+     {
+         $documentTypes = SettingsDocumentType::where('type', 'loan_doc')->get();
+-        return view('pages.Products.CreateProduct', compact('documentTypes'));
++        $disbursementCharges = DisbursementChargesCategories::all();
++        return view('pages.Products.CreateProduct', compact('documentTypes', 'disbursementCharges'));
+     }
+ 
+     /**
+@@ -228,7 +230,8 @@ class ProductController extends Controller
+     {
+         $product = Product::with(['additional_charges', 'required_documents'])->find($id);
+         $documentTypes = SettingsDocumentType::where('type', 'loan_doc')->get();
+-        return view('pages.Products.CreateProduct', compact('product', 'documentTypes'));
++        $disbursementCharges = DisbursementChargesCategories::all();
++        return view('pages.Products.CreateProduct', compact('product', 'documentTypes', 'disbursementCharges'));
+     }
+ 
+     /**
+diff --git a/app/Http/Requests/CenterRequest.php b/app/Http/Requests/CenterRequest.php
+index ba764fb..297a0e8 100755
+--- a/app/Http/Requests/CenterRequest.php
++++ b/app/Http/Requests/CenterRequest.php
+@@ -21,16 +21,25 @@ class CenterRequest extends FormRequest
+      */
+     public function rules(): array
+     {
++        // Assuming $id is the ID of the center you are updating
++        $id = $this->route('center'); // or $request->center_id
++
+         return [
+-            'center_name'     => 'required|string|max:255',
+-            'contact_no'      => 'required|string|max:15',
+-            'adress'          => 'nullable|string|max:255',
+-            'center_code'     => 'required|string|max:255',
+-            'route_id'        => 'required|exists:routes,id',
+-            'customer_id' => 'nullable',
+-            'latitude'        => 'nullable',
+-            'longitude'       => 'nullable',
+-            'center_id'       => 'nullable|integer',
++            'center_name' => 'required|string|max:255',
++
++            // 'regex' ensures only numbers 0-9. No letters, no spaces, no special chars.
++            'contact_no'  => 'required|regex:/^[0-9]+$/|min:7|max:15',
++
++            'address'     => 'nullable|string|max:500',
++
++            // Unique check: "Ignore this $id so I can save the same code back to the same row"
++            'center_code' => 'required|string|alpha_dash|max:50|unique:centers,center_code,' . $id,
++
++            'route_id'    => 'required|exists:routes,id',
++            'customer_id' => 'nullable|integer|exists:customers,id',
++            'latitude'    => 'nullable|numeric|between:-90,90',
++            'longitude'   => 'nullable|numeric|between:-180,180',
++            'center_id'   => 'nullable|integer|exists:centers,id',
+         ];
+     }
+ 
+@@ -57,4 +66,44 @@ class CenterRequest extends FormRequest
+ 
+         // Remove 'location' if present as it seems unused in model or duplicate
+     }
++    public function messages()
++    {
++        return [
++            // Center Name
++            'center_name.required' => 'Please enter the name of the center.',
++            'center_name.string'   => 'The center name must be valid text.',
++            'center_name.max'      => 'The center name cannot exceed 255 characters.',
++
++            // Contact Number (Strict Digits)
++            'contact_no.required'  => 'A contact number is required.',
++            'contact_no.regex'     => 'The contact number must contain only numbers (no letters, spaces, or symbols).',
++            'contact_no.min'       => 'The contact number must be at least 7 digits long.',
++            'contact_no.max'       => 'The contact number cannot be longer than 15 digits.',
++
++            // Address
++            'address.string'       => 'The address must be a valid string.',
++            'address.max'          => 'The address is too long (max 500 characters).',
++
++            // Center Code (Unique Check)
++            'center_code.required' => 'The center code is mandatory.',
++            'center_code.alpha_dash' => 'The code may only contain letters, numbers, dashes, and underscores.',
++            'center_code.unique'   => 'This center code is already assigned to another center.',
++
++            // Route & Customer IDs
++            'route_id.required'    => 'You must select a valid route.',
++            'route_id.exists'      => 'The selected route does not exist in our system.',
++            'customer_id.integer'  => 'The customer ID must be a number.',
++            'customer_id.exists'   => 'The selected customer is invalid.',
++
++            // GPS Coordinates
++            'latitude.numeric'     => 'Latitude must be a decimal number.',
++            'latitude.between'     => 'Latitude must be between -90 and 90 degrees.',
++            'longitude.numeric'    => 'Longitude must be a decimal number.',
++            'longitude.between'    => 'Longitude must be between -180 and 180 degrees.',
++
++            // Center ID (for updates/relationships)
++            'center_id.integer'    => 'The ID must be a valid integer.',
++            'center_id.exists'     => 'The specified center record was not found.',
++        ];
++    }
+ }
+diff --git a/package-lock.json b/package-lock.json
+index 720c455..528455b 100755
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1,5 +1,5 @@
+ {
+-    "name": "MicroFinace_MVC",
++    "name": "MicroFinance_MVC",
+     "lockfileVersion": 3,
+     "requires": true,
+     "packages": {
+diff --git a/resources/views/layout/sidebar.blade.php b/resources/views/layout/sidebar.blade.php
+index c104fba..e9d8aac 100755
+--- a/resources/views/layout/sidebar.blade.php
++++ b/resources/views/layout/sidebar.blade.php
+@@ -87,7 +87,7 @@
+                         @hasPrivilege('CUSTOMER_SAVING_ACC')
+                         <li class="mt-2">
+                             <a href="{{ route('saving_accounts.index') }}"
+-                               class="{{ Request::is('saving-accounts*') ? 'active' : '' }}">
++                                class="{{ Request::is('saving-accounts*') ? 'active' : '' }}">
+                                 Savings Accounts
+                             </a>
+                         </li>
+@@ -112,7 +112,8 @@
+                 <div class="collapse {{ Request::is('customer-loans*', 'pending_approval*', 'loan_disbursement*') ? 'show' : '' }}" id="sidebarNewLoan" data-bs-parent="#leftside-menu-container">
+                     <ul class="side-nav-second-level">
+                         @hasPrivilege('CREATE_LOAN')
+-                        <li class="mt-2"><a href="/customer-loans/create" class="{{ Request::is('customer-loans*') ? 'active' : '' }}">New Loan Application</a></li>
++                        <li class="mt-2"><a href="/customer-loans/create" class="{{ Request::routeIs('customer-loans.create') ? 'active' : '' }}">New Loan Application</a></li>
++                        <li class="mt-2"><a href="{{ route('customer-loans.test-create') }}" class="{{ Request::routeIs('customer-loans.test-create') ? 'active' : '' }}">Test Loan Create</a></li>
+                         @endhasPrivilege
+                         <li class="mt-2"><a href="{{ route('customer-loans.pending') }}" class="{{ Request::is('customer-loans/pending*') ? 'active' : '' }}">Loan Approval Queue</a></li>
+                         @hasPrivilege('LOAN_DISBURSEMENT')
+diff --git a/resources/views/pages/FieldStructure/FieldStructure.blade.php b/resources/views/pages/FieldStructure/FieldStructure.blade.php
+index d74ac0a..48cb2d2 100755
+--- a/resources/views/pages/FieldStructure/FieldStructure.blade.php
++++ b/resources/views/pages/FieldStructure/FieldStructure.blade.php
+@@ -38,15 +38,18 @@
+        to ensure the border/rounded styling is applied above theme rules. */
+     .card.card-modern.main-section-wrapper {
+         border: 2px solid var(--primary-color, #0d6efd) !important;
+-        border-radius: 12px !important; /* rounded corners for sections */
+-        padding: 0.35rem !important; /* small outer padding so border is visible */
+-        background: transparent !important; /* keep inner card background distinct */
++        border-radius: 12px !important;
++        /* rounded corners for sections */
++        padding: 0.35rem !important;
++        /* small outer padding so border is visible */
++        background: transparent !important;
++        /* keep inner card background distinct */
+         box-shadow: 0 10px 30px rgba(13, 110, 253, 0.06) !important;
+         margin-bottom: 1rem !important;
+     }
+ 
+     /* Ensure the inner card keeps matching rounded corners and white background */
+-    .card.card-modern.main-section-wrapper > .card.card-modern {
++    .card.card-modern.main-section-wrapper>.card.card-modern {
+         border-radius: 10px !important;
+         background: var(--card-bg, #ffffff) !important;
+     }
+@@ -208,9 +211,7 @@
+                                     <div class="d-flex gap-2 mb-4">
+                                         <div class="flex-grow-1" style="min-width: 0;">
+                                             <select id="officer-dropdown" class="form-select select2"
+-                                                data-placeholder="Select Officer (Customer)"
+-                                                data-ajax-url="{{ route('customers.search') }}"
+-                                                data-route-id-selector="#select-route">
++                                                data-placeholder="Select Officer">
+                                                 <option value=""></option>
+                                             </select>
+                                         </div>
+@@ -800,7 +801,6 @@
+                         <label class="form-label fw-bold">New Field Officer</label>
+                         <select name="officer_id" id="center-officer-dropdown" class="form-select select2" required
+                             data-placeholder="Select New Officer"
+-                            data-ajax-url="{{ route('field-structure.get-officers', session('branch_id')) }}"
+                             data-exclude-ids="">
+                             <option value=""></option>
+                         </select>
+@@ -2742,7 +2742,7 @@
+                 url: `/field-structure/get-officers/${branchId}`,
+                 method: 'GET',
+                 success: function(response) {
+-                        const selectors = ['#officer-dropdown', '#modal-officer-dropdown', '#modal-center-incharge', '#modal-group-leader', '#center-officer-dropdown'];
++                        const selectors = ['#officer-dropdown', '#modal-officer-dropdown', '#center-officer-dropdown'];
+ 
+                         selectors.forEach(selector => {
+                             const dropdown = $(selector);
+@@ -2762,48 +2762,6 @@
+                                 dropdown.trigger('change.select2');
+                             }
+                         });
+-
+-                        // Log warning if no officers & Populate Dummy Data
+-                        if (!response.creditOfficers || response.creditOfficers.length === 0) {
+-                            console.warn('No officers found for this branch, loading dummy data.');
+-
+-                            const dummyOfficers = [{
+-                                    id: 101,
+-                                    name: 'Saman Kumara'
+-                                }
+-
+-                                ,
+-                                {
+-                                    id: 102,
+-                                    name: 'Nimal Perera'
+-                                }
+-
+-                                ,
+-                                {
+-                                    id: 103,
+-                                    name: 'Kamal Gunarathne'
+-                                }
+-
+-                                ,
+-                                {
+-                                    id: 104,
+-                                    name: 'Sunil Shantha'
+-                                }
+-
+-                            ];
+-
+-                            selectors.forEach(selector => {
+-                                const dropdown = $(selector);
+-
+-                                // Ensure we don't have duplicates if run multiple times (though we empty above)
+-                                // We already emptied, so just append
+-                                dummyOfficers.forEach(officer => {
+-                                    const newOption = new Option(officer.name, officer.id, false, false);
+-                                    dropdown.append(newOption);
+-                                });
+-                                dropdown.trigger('change.select2');
+-                            });
+-                        }
+                     }
+ 
+                     ,
+@@ -2814,7 +2772,7 @@
+         }
+ 
+         // Initial Fetch
+-        // fetchCenterCreditOfficers(userBranchId); // Disabled in favor of direct Customer Search
++        fetchCenterCreditOfficers(userBranchId);
+ 
+         // -----------------------------------------
+         // Add Route Modal Logic
+diff --git a/resources/views/pages/Products/CreateProduct.blade.php b/resources/views/pages/Products/CreateProduct.blade.php
+index 1674bcf..c169a2b 100755
+--- a/resources/views/pages/Products/CreateProduct.blade.php
++++ b/resources/views/pages/Products/CreateProduct.blade.php
+@@ -537,7 +537,12 @@
+                                 <div class="config-box mb-3 p-3">
+                                     <div class="mb-2">
+                                         <label class="form-label-modern small">Description</label>
+-                                        <input type="text" id="newChargeDesc" class="form-control form-control-sm" placeholder="e.g. Document Charges">
++                                        <select id="newChargeDesc" class="form-select select2-no-search form-select-sm">
++                                            <option value="">Select Charge</option>
++                                            @foreach($disbursementCharges as $charge)
++                                            <option value="{{ $charge->account_name }}">{{ $charge->code }} - {{ $charge->account_name }}</option>
++                                            @endforeach
++                                        </select>
+                                     </div>
+                                     <div class="row g-2 mb-2">
+                                         <div class="col-6">
+@@ -812,14 +817,49 @@
+ 
+     window.addItemRow = function(data) {
+         $('.empty-state-table').hide();
++        let diffCollHtml = data.is_different_collection_period ? `<br><small class="text-primary fw-bold">Coll: ${data.minimum_collection_period} - ${data.maximum_collection_period}</small>` : '';
++        let penaltyHtml = data.penalty_method ? `<br><small class="text-danger fw-bold">${(data.penalty_method === 'every_installment' ? 'Per Inst.' : 'Maturity')}</small>` : '';
++        let savingsHtml = data.saving_amount > 0 ? `<br><small class="text-success fw-bold">Int: ${data.saving_interest_rate || 0}%</small>` : '';
++
+         let html = `<tr>
+-            <td><span class="fw-bold text-uppercase">${data.product_item_name || 'Tier ' + (itemIndex+1)}</span><input type="hidden" name="items[${itemIndex}][product_item_name]" value="${data.product_item_name || ''}"></td>
+-            <td>${data.minimum_loan_amount} - ${data.maximum_loan_amount}<input type="hidden" name="items[${itemIndex}][minimum_loan_amount]" value="${data.minimum_loan_amount}"><input type="hidden" name="items[${itemIndex}][maximum_loan_amount]" value="${data.maximum_loan_amount}"></td>
+-            <td>${data.minimum_loan_period} - ${data.maximum_loan_period}<input type="hidden" name="items[${itemIndex}][minimum_loan_period]" value="${data.minimum_loan_period}"><input type="hidden" name="items[${itemIndex}][maximum_loan_period]" value="${data.maximum_loan_period}"></td>
+-            <td>${data.minimum_interest} - ${data.maximum_interest}%<input type="hidden" name="items[${itemIndex}][minimum_interest]" value="${data.minimum_interest}"><input type="hidden" name="items[${itemIndex}][maximum_interest]" value="${data.maximum_interest}"></td>
+-            <td>${data.penalty_percentage || 0}%<input type="hidden" name="items[${itemIndex}][penalty_percentage]" value="${data.penalty_percentage || 0}"></td>
+-            <td>${data.saving_amount || 0}<input type="hidden" name="items[${itemIndex}][saving_amount]" value="${data.saving_amount || 0}"></td>
+-            <td class="text-end"><button type="button" class="btn btn-sm text-danger remove-row"><i class="bi bi-trash"></i></button></td>
++            <td>
++                <span class="fw-bold text-uppercase">${data.product_item_name || 'Tier ' + (itemIndex+1)}</span>
++                <input type="hidden" name="items[${itemIndex}][product_item_name]" value="${data.product_item_name || ''}">
++            </td>
++            <td>
++                ${data.minimum_loan_amount} - ${data.maximum_loan_amount}
++                <input type="hidden" name="items[${itemIndex}][minimum_loan_amount]" value="${data.minimum_loan_amount}">
++                <input type="hidden" name="items[${itemIndex}][maximum_loan_amount]" value="${data.maximum_loan_amount}">
++                <input type="hidden" name="items[${itemIndex}][required_guarantee_count]" value="${data.required_guarantee_count || 0}">
++            </td>
++            <td>
++                ${data.minimum_loan_period} - ${data.maximum_loan_period} ${diffCollHtml}
++                <input type="hidden" name="items[${itemIndex}][minimum_loan_period]" value="${data.minimum_loan_period}">
++                <input type="hidden" name="items[${itemIndex}][maximum_loan_period]" value="${data.maximum_loan_period}">
++                <input type="hidden" name="items[${itemIndex}][is_different_collection_period]" value="${data.is_different_collection_period ? 1 : 0}">
++                <input type="hidden" name="items[${itemIndex}][minimum_collection_period]" value="${data.minimum_collection_period || ''}">
++                <input type="hidden" name="items[${itemIndex}][maximum_collection_period]" value="${data.maximum_collection_period || ''}">
++            </td>
++            <td>
++                ${data.minimum_interest} - ${data.maximum_interest}%
++                <input type="hidden" name="items[${itemIndex}][minimum_interest]" value="${data.minimum_interest}">
++                <input type="hidden" name="items[${itemIndex}][maximum_interest]" value="${data.maximum_interest}">
++            </td>
++            <td>
++                ${data.penalty_percentage || 0}% ${penaltyHtml}
++                <input type="hidden" name="items[${itemIndex}][penalty_percentage]" value="${data.penalty_percentage || 0}">
++                <input type="hidden" name="items[${itemIndex}][penalty_method]" value="${data.penalty_method || ''}">
++                <input type="hidden" name="items[${itemIndex}][penalty_apply_type]" value="${data.penalty_apply_type || ''}">
++                <input type="hidden" name="items[${itemIndex}][penalty_start_after_days]" value="${data.penalty_start_after_days || ''}">
++            </td>
++            <td>
++                ${data.saving_amount || 0} ${savingsHtml}
++                <input type="hidden" name="items[${itemIndex}][saving_amount]" value="${data.saving_amount || 0}">
++                <input type="hidden" name="items[${itemIndex}][saving_interest_rate]" value="${data.saving_interest_rate || 0}">
++            </td>
++            <td class="text-end">
++                <button type="button" class="btn btn-sm text-danger remove-row"><i class="bi bi-trash"></i></button>
++            </td>
+         </tr>`;
+         $('#itemsTable tbody').append(html);
+         itemIndex++;
+@@ -835,10 +875,20 @@
+             maximum_interest: $('#newItemMaxInt').val(),
+             minimum_loan_period: $('#newItemMinPeriod').val(),
+             maximum_loan_period: $('#newItemMaxPeriod').val(),
++            is_different_collection_period: $('#newItemDiffColl').is(':checked'),
++            minimum_collection_period: $('#newItemMinColl').val(),
++            maximum_collection_period: $('#newItemMaxColl').val(),
++            required_guarantee_count: $('#newItemGuarantors').val(),
++            penalty_method: $('#newItemPenaltyMethod').val(),
+             penalty_percentage: $('#newItemPenaltyRate').val(),
+-            saving_amount: $('#saving_amount').val()
++            penalty_apply_type: $('#newItemPenaltyType').val(),
++            penalty_start_after_days: $('#newItemPenaltyStart').val(),
++            saving_amount: $('#saving_amount').val(), // Note saving_amount is typically global, but if item-level, this field captures it
++            saving_interest_rate: $('#newItemSavingInterest').val()
+         });
+         $('.config-box input').val('');
++        $('#newItemCollContainer').hide();
++        $('#newItemDiffColl').prop('checked', false);
+     });
+ 
+     // Remove row generic
+@@ -849,23 +899,60 @@
+ 
+     // Similar logic for charges and documents (simplified)
+     window.addChargeRow = function(c) {
+-        let html = `<li class="list-group-item d-flex justify-content-between align-items-center">
+-            <div><div class="fw-bold">${c.description}</div><div class="small text-muted">${c.value}${c.value_type === 'percentage' ? '%' : ''}</div><input type="hidden" name="charges[${chargeIndex}][description]" value="${c.description}"><input type="hidden" name="charges[${chargeIndex}][value]" value="${c.value}"><input type="hidden" name="charges[${chargeIndex}][value_type]" value="${c.value_type}"></div>
++        let html = `<li class="list-group-item d-flex justify-content-between align-items-center" data-desc="${c.description}">
++            <div><div class="fw-bold">${c.description}</div><div class="small text-muted">${c.value}${c.value_type === 'percentage' ? '%' : ''}</div><input type="hidden" name="charges[${chargeIndex}][description]" value="${c.description}"><input type="hidden" name="charges[${chargeIndex}][value]" value="${c.value}"><input type="hidden" name="charges[${chargeIndex}][value_type]" value="${c.value_type}"><input type="hidden" name="charges[${chargeIndex}][deduction_type]" value="${c.deduction_type || 'on_loan_disbursement'}"></div>
+             <button type="button" class="btn btn-sm text-danger remove-charge"><i class="bi bi-x-circle"></i></button>
+         </li>`;
+         $('#chargesList').append(html);
+         chargeIndex++;
++
++        // Hide from dropdown
++        $(`#newChargeDesc option[value="${c.description}"]`).attr('disabled', 'disabled').hide();
++        $('#newChargeDesc').val('').trigger('change');
+     };
+     $('#addChargeBtn').click(function() {
++        let desc = $('#newChargeDesc').val();
++        let val = $('#newChargeVal').val();
++        let type = $('#newChargeType').val();
++        let deduction = $('#newChargeDeduction').val();
++
++        if (!desc || desc === "" || desc === "null") {
++            Swal.fire({
++                icon: 'error',
++                title: 'Error!',
++                text: 'Please select a charge description!',
++                confirmButtonColor: '#4f46e5'
++            });
++            return;
++        }
++
++        if (!val || val === "" || isNaN(val)) {
++            Swal.fire({
++                icon: 'error',
++                title: 'Error!',
++                text: 'Please enter a valid amount!',
++                confirmButtonColor: '#4f46e5'
++            });
++            return;
++        }
++
+         addChargeRow({
+-            description: $('#newChargeDesc').val(),
+-            value: $('#newChargeVal').val(),
+-            value_type: $('#newChargeType').val()
++            description: desc,
++            value: val,
++            value_type: type,
++            deduction_type: deduction
+         });
+-        $('#newChargeDesc, #newChargeVal').val('');
++        $('#newChargeVal').val('');
+     });
+     $(document).on('click', '.remove-charge', function() {
+-        $(this).closest('li').remove();
++        let li = $(this).closest('li');
++        let desc = li.data('desc');
++
++        // Show back in dropdown
++        $(`#newChargeDesc option[value="${desc}"]`).removeAttr('disabled').show();
++        $('#newChargeDesc').trigger('change');
++
++        li.remove();
+     });
+ 
+     window.addDocRow = function(d) {
+diff --git a/routes/web.php b/routes/web.php
+index 9122601..9916396 100755
+--- a/routes/web.php
++++ b/routes/web.php
+@@ -116,6 +116,7 @@ Route::middleware(['auth.central'])->group(function () {
+     Route::post('customer-loans/calculate-summary', [CustomerLoanController::class, 'calculateLoanSummary'])->name('customer-loans.calculate-summary');
+     Route::post('customer-loans/generate-schedule', [CustomerLoanController::class, 'generateSchedule'])->name('customer-loans.generate-schedule');
+     Route::get('customer-loans/pending', [CustomerLoanController::class, 'pending'])->name('customer-loans.pending');
++    Route::get('customer-loans/test-create', [CustomerLoanController::class, 'testCreate'])->name('customer-loans.test-create');
+     Route::resource('customer-loans', CustomerLoanController::class);
+ 
+     //FieldStructure
+@@ -180,10 +181,10 @@ Route::middleware(['auth.central'])->group(function () {
+         ->name('customer-payments.history');
+ 
+     Route::get('/customer-payments/history/data', [\App\Http\Controllers\CustomerPaymentsController::class, 'historyData'])->name('customer-payments.history.data');
+-    Route::get('/customer-payments/print/{id}', [\App\Http\Controllers\CustomerPaymentsController::class,'historyPrint'])
++    Route::get('/customer-payments/print/{id}', [\App\Http\Controllers\CustomerPaymentsController::class, 'historyPrint'])
+         ->name('customer-payments.print');
+ 
+-    Route::post('/customer-payments/undo/{id}', [\App\Http\Controllers\CustomerPaymentsController::class,'undoPayment'])
++    Route::post('/customer-payments/undo/{id}', [\App\Http\Controllers\CustomerPaymentsController::class, 'undoPayment'])
+         ->name('customer-payments.undo');
+ 
+     // App Settings
+@@ -241,7 +242,7 @@ Route::middleware(['auth.central'])->group(function () {
+     Route::get('/loan-disbursement/data', [LoanDisbursementController::class, 'getData'])->name('loan-disbursement.data');
+     Route::get('/loan-disbursement/{id}', [LoanDisbursementController::class, 'show'])->name('loan-disbursement.show');
+     Route::post('/loan-disbursement/disburse/{id}', [LoanDisbursementController::class, 'disburse'])->name('loan-disbursement.disburse');
+-  
++
+ 
+     Route::get('/loan-report', [PendingLoanController::class, 'report_disbursement'])->name('loan.report');
+     Route::post('/loan-report/data', [PendingLoanController::class, 'get_report_disbursement'])->name('loan.report.data');
+@@ -259,7 +260,7 @@ Route::middleware(['auth.central'])->group(function () {
+ 
+     Route::get('/get-loan-ids', [LiveLankaPayController::class, 'getLoanIds']);
+     Route::get('/process-loan/{loanId}', [LiveLankaPayController::class, 'processLoan']);
+-    
++
+ 
+     Route::get('/sl-locations/provinces', [SlAdminDivisionController::class, 'provinces']);
+     Route::get('/sl-locations/cities', [SlAdminDivisionController::class, 'cities']);
+@@ -277,4 +278,4 @@ Route::middleware(['auth.central'])->group(function () {
+         ->name('leads.approve');
+ 
+     Route::resource('leads', CustomerLeadController::class)->names('leads');
+-});
+\ No newline at end of file
++});
+diff --git a/yarn.lock b/yarn.lock
+index c1bda39..f433da5 100755
+--- a/yarn.lock
++++ b/yarn.lock
+@@ -7,16 +7,186 @@
+   resolved "https://registry.npmjs.org/@babel/runtime/-/runtime-7.28.6.tgz"
+   integrity sha512-05WQkdpL9COIMz4LjTxGpPNCdlpyimKppYNoJ5Di5EUObifl8t4tuLuUBBZEpoLYOmfvIWrsp9fCl0HoPRVTdA==
+ 
++"@esbuild/aix-ppc64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/aix-ppc64/-/aix-ppc64-0.21.5.tgz"
++  integrity sha512-1SDgH6ZSPTlggy1yI6+Dbkiz8xzpHJEVAlF/AM1tHPLsf5STom9rwtjE4hKAF20FfXXNTFqEYXyJNWh1GiZedQ==
++
++"@esbuild/android-arm@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/android-arm/-/android-arm-0.21.5.tgz"
++  integrity sha512-vCPvzSjpPHEi1siZdlvAlsPxXl7WbOVUBBAowWug4rJHb68Ox8KualB+1ocNvT5fjv6wpkX6o/iEpbDrf68zcg==
++
++"@esbuild/android-arm64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/android-arm64/-/android-arm64-0.21.5.tgz"
++  integrity sha512-c0uX9VAUBQ7dTDCjq+wdyGLowMdtR/GoC2U5IYk/7D1H1JYC0qseD7+11iMP2mRLN9RcCMRcjC4YMclCzGwS/A==
++
++"@esbuild/android-x64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/android-x64/-/android-x64-0.21.5.tgz"
++  integrity sha512-D7aPRUUNHRBwHxzxRvp856rjUHRFW1SdQATKXH2hqA0kAZb1hKmi02OpYRacl0TxIGz/ZmXWlbZgjwWYaCakTA==
++
+ "@esbuild/darwin-arm64@0.21.5":
+   version "0.21.5"
+   resolved "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.21.5.tgz"
+   integrity sha512-DwqXqZyuk5AiWWf3UfLiRDJ5EDd49zg6O9wclZ7kUMv2WRFr4HKjXp/5t8JZ11QbQfUS6/cRCKGwYhtNAY88kQ==
+ 
++"@esbuild/darwin-x64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/darwin-x64/-/darwin-x64-0.21.5.tgz"
++  integrity sha512-se/JjF8NlmKVG4kNIuyWMV/22ZaerB+qaSi5MdrXtd6R08kvs2qCN4C09miupktDitvh8jRFflwGFBQcxZRjbw==
++
++"@esbuild/freebsd-arm64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-0.21.5.tgz"
++  integrity sha512-5JcRxxRDUJLX8JXp/wcBCy3pENnCgBR9bN6JsY4OmhfUtIHe3ZW0mawA7+RDAcMLrMIZaf03NlQiX9DGyB8h4g==
++
++"@esbuild/freebsd-x64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/freebsd-x64/-/freebsd-x64-0.21.5.tgz"
++  integrity sha512-J95kNBj1zkbMXtHVH29bBriQygMXqoVQOQYA+ISs0/2l3T9/kj42ow2mpqerRBxDJnmkUDCaQT/dfNXWX/ZZCQ==
++
++"@esbuild/linux-arm@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/linux-arm/-/linux-arm-0.21.5.tgz"
++  integrity sha512-bPb5AHZtbeNGjCKVZ9UGqGwo8EUu4cLq68E95A53KlxAPRmUyYv2D6F0uUI65XisGOL1hBP5mTronbgo+0bFcA==
++
++"@esbuild/linux-arm64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.21.5.tgz"
++  integrity sha512-ibKvmyYzKsBeX8d8I7MH/TMfWDXBF3db4qM6sy+7re0YXya+K1cem3on9XgdT2EQGMu4hQyZhan7TeQ8XkGp4Q==
++
++"@esbuild/linux-ia32@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/linux-ia32/-/linux-ia32-0.21.5.tgz"
++  integrity sha512-YvjXDqLRqPDl2dvRODYmmhz4rPeVKYvppfGYKSNGdyZkA01046pLWyRKKI3ax8fbJoK5QbxblURkwK/MWY18Tg==
++
++"@esbuild/linux-loong64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/linux-loong64/-/linux-loong64-0.21.5.tgz"
++  integrity sha512-uHf1BmMG8qEvzdrzAqg2SIG/02+4/DHB6a9Kbya0XDvwDEKCoC8ZRWI5JJvNdUjtciBGFQ5PuBlpEOXQj+JQSg==
++
++"@esbuild/linux-mips64el@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/linux-mips64el/-/linux-mips64el-0.21.5.tgz"
++  integrity sha512-IajOmO+KJK23bj52dFSNCMsz1QP1DqM6cwLUv3W1QwyxkyIWecfafnI555fvSGqEKwjMXVLokcV5ygHW5b3Jbg==
++
++"@esbuild/linux-ppc64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/linux-ppc64/-/linux-ppc64-0.21.5.tgz"
++  integrity sha512-1hHV/Z4OEfMwpLO8rp7CvlhBDnjsC3CttJXIhBi+5Aj5r+MBvy4egg7wCbe//hSsT+RvDAG7s81tAvpL2XAE4w==
++
++"@esbuild/linux-riscv64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/linux-riscv64/-/linux-riscv64-0.21.5.tgz"
++  integrity sha512-2HdXDMd9GMgTGrPWnJzP2ALSokE/0O5HhTUvWIbD3YdjME8JwvSCnNGBnTThKGEB91OZhzrJ4qIIxk/SBmyDDA==
++
++"@esbuild/linux-s390x@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/linux-s390x/-/linux-s390x-0.21.5.tgz"
++  integrity sha512-zus5sxzqBJD3eXxwvjN1yQkRepANgxE9lgOW2qLnmr8ikMTphkjgXu1HR01K4FJg8h1kEEDAqDcZQtbrRnB41A==
++
++"@esbuild/linux-x64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.21.5.tgz"
++  integrity sha512-1rYdTpyv03iycF1+BhzrzQJCdOuAOtaqHTWJZCWvijKD2N5Xu0TtVC8/+1faWqcP9iBCWOmjmhoH94dH82BxPQ==
++
++"@esbuild/netbsd-x64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/netbsd-x64/-/netbsd-x64-0.21.5.tgz"
++  integrity sha512-Woi2MXzXjMULccIwMnLciyZH4nCIMpWQAs049KEeMvOcNADVxo0UBIQPfSmxB3CWKedngg7sWZdLvLczpe0tLg==
++
++"@esbuild/openbsd-x64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/openbsd-x64/-/openbsd-x64-0.21.5.tgz"
++  integrity sha512-HLNNw99xsvx12lFBUwoT8EVCsSvRNDVxNpjZ7bPn947b8gJPzeHWyNVhFsaerc0n3TsbOINvRP2byTZ5LKezow==
++
++"@esbuild/sunos-x64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/sunos-x64/-/sunos-x64-0.21.5.tgz"
++  integrity sha512-6+gjmFpfy0BHU5Tpptkuh8+uw3mnrvgs+dSPQXQOv3ekbordwnzTVEb4qnIvQcYXq6gzkyTnoZ9dZG+D4garKg==
++
++"@esbuild/win32-arm64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/win32-arm64/-/win32-arm64-0.21.5.tgz"
++  integrity sha512-Z0gOTd75VvXqyq7nsl93zwahcTROgqvuAcYDUr+vOv8uHhNSKROyU961kgtCD1e95IqPKSQKH7tBTslnS3tA8A==
++
++"@esbuild/win32-ia32@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/win32-ia32/-/win32-ia32-0.21.5.tgz"
++  integrity sha512-SWXFF1CL2RVNMaVs+BBClwtfZSvDgtL//G/smwAc5oVK/UPu2Gu9tIaRgFmYFFKrmg3SyAjSrElf0TiJ1v8fYA==
++
++"@esbuild/win32-x64@0.21.5":
++  version "0.21.5"
++  resolved "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.21.5.tgz"
++  integrity sha512-tQd/1efJuzPC6rCFwEvLtci/xNFcTZknmXs98FYDfGE4wP9ClFV98nyKrzJKVPMhdDnjzLhdUyMX4PsQAPjwIw==
++
++"@parcel/watcher-android-arm64@2.5.6":
++  version "2.5.6"
++  resolved "https://registry.npmjs.org/@parcel/watcher-android-arm64/-/watcher-android-arm64-2.5.6.tgz"
++  integrity sha512-YQxSS34tPF/6ZG7r/Ih9xy+kP/WwediEUsqmtf0cuCV5TPPKw/PQHRhueUo6JdeFJaqV3pyjm0GdYjZotbRt/A==
++
+ "@parcel/watcher-darwin-arm64@2.5.6":
+   version "2.5.6"
+   resolved "https://registry.npmjs.org/@parcel/watcher-darwin-arm64/-/watcher-darwin-arm64-2.5.6.tgz"
+   integrity sha512-Z2ZdrnwyXvvvdtRHLmM4knydIdU9adO3D4n/0cVipF3rRiwP+3/sfzpAwA/qKFL6i1ModaabkU7IbpeMBgiVEA==
+ 
++"@parcel/watcher-darwin-x64@2.5.6":
++  version "2.5.6"
++  resolved "https://registry.npmjs.org/@parcel/watcher-darwin-x64/-/watcher-darwin-x64-2.5.6.tgz"
++  integrity sha512-HgvOf3W9dhithcwOWX9uDZyn1lW9R+7tPZ4sug+NGrGIo4Rk1hAXLEbcH1TQSqxts0NYXXlOWqVpvS1SFS4fRg==
++
++"@parcel/watcher-freebsd-x64@2.5.6":
++  version "2.5.6"
++  resolved "https://registry.npmjs.org/@parcel/watcher-freebsd-x64/-/watcher-freebsd-x64-2.5.6.tgz"
++  integrity sha512-vJVi8yd/qzJxEKHkeemh7w3YAn6RJCtYlE4HPMoVnCpIXEzSrxErBW5SJBgKLbXU3WdIpkjBTeUNtyBVn8TRng==
++
++"@parcel/watcher-linux-arm-glibc@2.5.6":
++  version "2.5.6"
++  resolved "https://registry.npmjs.org/@parcel/watcher-linux-arm-glibc/-/watcher-linux-arm-glibc-2.5.6.tgz"
++  integrity sha512-9JiYfB6h6BgV50CCfasfLf/uvOcJskMSwcdH1PHH9rvS1IrNy8zad6IUVPVUfmXr+u+Km9IxcfMLzgdOudz9EQ==
++
++"@parcel/watcher-linux-arm-musl@2.5.6":
++  version "2.5.6"
++  resolved "https://registry.npmjs.org/@parcel/watcher-linux-arm-musl/-/watcher-linux-arm-musl-2.5.6.tgz"
++  integrity sha512-Ve3gUCG57nuUUSyjBq/MAM0CzArtuIOxsBdQ+ftz6ho8n7s1i9E1Nmk/xmP323r2YL0SONs1EuwqBp2u1k5fxg==
++
++"@parcel/watcher-linux-arm64-glibc@2.5.6":
++  version "2.5.6"
++  resolved "https://registry.npmjs.org/@parcel/watcher-linux-arm64-glibc/-/watcher-linux-arm64-glibc-2.5.6.tgz"
++  integrity sha512-f2g/DT3NhGPdBmMWYoxixqYr3v/UXcmLOYy16Bx0TM20Tchduwr4EaCbmxh1321TABqPGDpS8D/ggOTaljijOA==
++
++"@parcel/watcher-linux-arm64-musl@2.5.6":
++  version "2.5.6"
++  resolved "https://registry.npmjs.org/@parcel/watcher-linux-arm64-musl/-/watcher-linux-arm64-musl-2.5.6.tgz"
++  integrity sha512-qb6naMDGlbCwdhLj6hgoVKJl2odL34z2sqkC7Z6kzir8b5W65WYDpLB6R06KabvZdgoHI/zxke4b3zR0wAbDTA==
++
++"@parcel/watcher-linux-x64-glibc@2.5.6":
++  version "2.5.6"
++  resolved "https://registry.npmjs.org/@parcel/watcher-linux-x64-glibc/-/watcher-linux-x64-glibc-2.5.6.tgz"
++  integrity sha512-kbT5wvNQlx7NaGjzPFu8nVIW1rWqV780O7ZtkjuWaPUgpv2NMFpjYERVi0UYj1msZNyCzGlaCWEtzc+exjMGbQ==
++
++"@parcel/watcher-linux-x64-musl@2.5.6":
++  version "2.5.6"
++  resolved "https://registry.npmjs.org/@parcel/watcher-linux-x64-musl/-/watcher-linux-x64-musl-2.5.6.tgz"
++  integrity sha512-1JRFeC+h7RdXwldHzTsmdtYR/Ku8SylLgTU/reMuqdVD7CtLwf0VR1FqeprZ0eHQkO0vqsbvFLXUmYm/uNKJBg==
++
++"@parcel/watcher-win32-arm64@2.5.6":
++  version "2.5.6"
++  resolved "https://registry.npmjs.org/@parcel/watcher-win32-arm64/-/watcher-win32-arm64-2.5.6.tgz"
++  integrity sha512-3ukyebjc6eGlw9yRt678DxVF7rjXatWiHvTXqphZLvo7aC5NdEgFufVwjFfY51ijYEWpXbqF5jtrK275z52D4Q==
++
++"@parcel/watcher-win32-ia32@2.5.6":
++  version "2.5.6"
++  resolved "https://registry.npmjs.org/@parcel/watcher-win32-ia32/-/watcher-win32-ia32-2.5.6.tgz"
++  integrity sha512-k35yLp1ZMwwee3Ez/pxBi5cf4AoBKYXj00CZ80jUz5h8prpiaQsiRPKQMxoLstNuqe2vR4RNPEAEcjEFzhEz/g==
++
++"@parcel/watcher-win32-x64@2.5.6":
++  version "2.5.6"
++  resolved "https://registry.npmjs.org/@parcel/watcher-win32-x64/-/watcher-win32-x64-2.5.6.tgz"
++  integrity sha512-hbQlYcCq5dlAX9Qx+kFb0FHue6vbjlf0FrNzSKdYK2APUf7tGfGxQCk2ihEREmbR6ZMc0MVAD5RIX/41gpUzTw==
++
+ "@parcel/watcher@^2.4.1":
+   version "2.5.6"
+   resolved "https://registry.npmjs.org/@parcel/watcher/-/watcher-2.5.6.tgz"
+@@ -46,11 +216,131 @@
+   resolved "https://registry.npmjs.org/@popperjs/core/-/core-2.11.8.tgz"
+   integrity sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==
+ 
++"@rollup/rollup-android-arm-eabi@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-android-arm-eabi/-/rollup-android-arm-eabi-4.57.0.tgz"
++  integrity sha512-tPgXB6cDTndIe1ah7u6amCI1T0SsnlOuKgg10Xh3uizJk4e5M1JGaUMk7J4ciuAUcFpbOiNhm2XIjP9ON0dUqA==
++
++"@rollup/rollup-android-arm64@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-android-arm64/-/rollup-android-arm64-4.57.0.tgz"
++  integrity sha512-sa4LyseLLXr1onr97StkU1Nb7fWcg6niokTwEVNOO7awaKaoRObQ54+V/hrF/BP1noMEaaAW6Fg2d/CfLiq3Mg==
++
+ "@rollup/rollup-darwin-arm64@4.57.0":
+   version "4.57.0"
+   resolved "https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.57.0.tgz"
+   integrity sha512-/NNIj9A7yLjKdmkx5dC2XQ9DmjIECpGpwHoGmA5E1AhU0fuICSqSWScPhN1yLCkEdkCwJIDu2xIeLPs60MNIVg==
+ 
++"@rollup/rollup-darwin-x64@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-darwin-x64/-/rollup-darwin-x64-4.57.0.tgz"
++  integrity sha512-xoh8abqgPrPYPr7pTYipqnUi1V3em56JzE/HgDgitTqZBZ3yKCWI+7KUkceM6tNweyUKYru1UMi7FC060RyKwA==
++
++"@rollup/rollup-freebsd-arm64@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-freebsd-arm64/-/rollup-freebsd-arm64-4.57.0.tgz"
++  integrity sha512-PCkMh7fNahWSbA0OTUQ2OpYHpjZZr0hPr8lId8twD7a7SeWrvT3xJVyza+dQwXSSq4yEQTMoXgNOfMCsn8584g==
++
++"@rollup/rollup-freebsd-x64@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-freebsd-x64/-/rollup-freebsd-x64-4.57.0.tgz"
++  integrity sha512-1j3stGx+qbhXql4OCDZhnK7b01s6rBKNybfsX+TNrEe9JNq4DLi1yGiR1xW+nL+FNVvI4D02PUnl6gJ/2y6WJA==
++
++"@rollup/rollup-linux-arm-gnueabihf@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-linux-arm-gnueabihf/-/rollup-linux-arm-gnueabihf-4.57.0.tgz"
++  integrity sha512-eyrr5W08Ms9uM0mLcKfM/Uzx7hjhz2bcjv8P2uynfj0yU8GGPdz8iYrBPhiLOZqahoAMB8ZiolRZPbbU2MAi6Q==
++
++"@rollup/rollup-linux-arm-musleabihf@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-linux-arm-musleabihf/-/rollup-linux-arm-musleabihf-4.57.0.tgz"
++  integrity sha512-Xds90ITXJCNyX9pDhqf85MKWUI4lqjiPAipJ8OLp8xqI2Ehk+TCVhF9rvOoN8xTbcafow3QOThkNnrM33uCFQA==
++
++"@rollup/rollup-linux-arm64-gnu@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-4.57.0.tgz"
++  integrity sha512-Xws2KA4CLvZmXjy46SQaXSejuKPhwVdaNinldoYfqruZBaJHqVo6hnRa8SDo9z7PBW5x84SH64+izmldCgbezw==
++
++"@rollup/rollup-linux-arm64-musl@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-linux-arm64-musl/-/rollup-linux-arm64-musl-4.57.0.tgz"
++  integrity sha512-hrKXKbX5FdaRJj7lTMusmvKbhMJSGWJ+w++4KmjiDhpTgNlhYobMvKfDoIWecy4O60K6yA4SnztGuNTQF+Lplw==
++
++"@rollup/rollup-linux-loong64-gnu@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-linux-loong64-gnu/-/rollup-linux-loong64-gnu-4.57.0.tgz"
++  integrity sha512-6A+nccfSDGKsPm00d3xKcrsBcbqzCTAukjwWK6rbuAnB2bHaL3r9720HBVZ/no7+FhZLz/U3GwwZZEh6tOSI8Q==
++
++"@rollup/rollup-linux-loong64-musl@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-linux-loong64-musl/-/rollup-linux-loong64-musl-4.57.0.tgz"
++  integrity sha512-4P1VyYUe6XAJtQH1Hh99THxr0GKMMwIXsRNOceLrJnaHTDgk1FTcTimDgneRJPvB3LqDQxUmroBclQ1S0cIJwQ==
++
++"@rollup/rollup-linux-ppc64-gnu@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-gnu/-/rollup-linux-ppc64-gnu-4.57.0.tgz"
++  integrity sha512-8Vv6pLuIZCMcgXre6c3nOPhE0gjz1+nZP6T+hwWjr7sVH8k0jRkH+XnfjjOTglyMBdSKBPPz54/y1gToSKwrSQ==
++
++"@rollup/rollup-linux-ppc64-musl@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-musl/-/rollup-linux-ppc64-musl-4.57.0.tgz"
++  integrity sha512-r1te1M0Sm2TBVD/RxBPC6RZVwNqUTwJTA7w+C/IW5v9Ssu6xmxWEi+iJQlpBhtUiT1raJ5b48pI8tBvEjEFnFA==
++
++"@rollup/rollup-linux-riscv64-gnu@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-gnu/-/rollup-linux-riscv64-gnu-4.57.0.tgz"
++  integrity sha512-say0uMU/RaPm3CDQLxUUTF2oNWL8ysvHkAjcCzV2znxBr23kFfaxocS9qJm+NdkRhF8wtdEEAJuYcLPhSPbjuQ==
++
++"@rollup/rollup-linux-riscv64-musl@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-musl/-/rollup-linux-riscv64-musl-4.57.0.tgz"
++  integrity sha512-/MU7/HizQGsnBREtRpcSbSV1zfkoxSTR7wLsRmBPQ8FwUj5sykrP1MyJTvsxP5KBq9SyE6kH8UQQQwa0ASeoQQ==
++
++"@rollup/rollup-linux-s390x-gnu@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-linux-s390x-gnu/-/rollup-linux-s390x-gnu-4.57.0.tgz"
++  integrity sha512-Q9eh+gUGILIHEaJf66aF6a414jQbDnn29zeu0eX3dHMuysnhTvsUvZTCAyZ6tJhUjnvzBKE4FtuaYxutxRZpOg==
++
++"@rollup/rollup-linux-x64-gnu@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.57.0.tgz"
++  integrity sha512-OR5p5yG5OKSxHReWmwvM0P+VTPMwoBS45PXTMYaskKQqybkS3Kmugq1W+YbNWArF8/s7jQScgzXUhArzEQ7x0A==
++
++"@rollup/rollup-linux-x64-musl@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-linux-x64-musl/-/rollup-linux-x64-musl-4.57.0.tgz"
++  integrity sha512-XeatKzo4lHDsVEbm1XDHZlhYZZSQYym6dg2X/Ko0kSFgio+KXLsxwJQprnR48GvdIKDOpqWqssC3iBCjoMcMpw==
++
++"@rollup/rollup-openbsd-x64@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-openbsd-x64/-/rollup-openbsd-x64-4.57.0.tgz"
++  integrity sha512-Lu71y78F5qOfYmubYLHPcJm74GZLU6UJ4THkf/a1K7Tz2ycwC2VUbsqbJAXaR6Bx70SRdlVrt2+n5l7F0agTUw==
++
++"@rollup/rollup-openharmony-arm64@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-openharmony-arm64/-/rollup-openharmony-arm64-4.57.0.tgz"
++  integrity sha512-v5xwKDWcu7qhAEcsUubiav7r+48Uk/ENWdr82MBZZRIm7zThSxCIVDfb3ZeRRq9yqk+oIzMdDo6fCcA5DHfMyA==
++
++"@rollup/rollup-win32-arm64-msvc@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-win32-arm64-msvc/-/rollup-win32-arm64-msvc-4.57.0.tgz"
++  integrity sha512-XnaaaSMGSI6Wk8F4KK3QP7GfuuhjGchElsVerCplUuxRIzdvZ7hRBpLR0omCmw+kI2RFJB80nenhOoGXlJ5TfQ==
++
++"@rollup/rollup-win32-ia32-msvc@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-win32-ia32-msvc/-/rollup-win32-ia32-msvc-4.57.0.tgz"
++  integrity sha512-3K1lP+3BXY4t4VihLw5MEg6IZD3ojSYzqzBG571W3kNQe4G4CcFpSUQVgurYgib5d+YaCjeFow8QivWp8vuSvA==
++
++"@rollup/rollup-win32-x64-gnu@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.57.0.tgz"
++  integrity sha512-MDk610P/vJGc5L5ImE4k5s+GZT3en0KoK1MKPXCRgzmksAMk79j4h3k1IerxTNqwDLxsGxStEZVBqG0gIqZqoA==
++
++"@rollup/rollup-win32-x64-msvc@4.57.0":
++  version "4.57.0"
++  resolved "https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.57.0.tgz"
++  integrity sha512-Zv7v6q6aV+VslnpwzqKAmrk5JdVkLUzok2208ZXGipjb+msxBr/fJPZyeEXiFgH7k62Ak0SLIfxQRZQvTuf7rQ==
++
+ "@types/estree@1.0.8":
+   version "1.0.8"
+   resolved "https://registry.npmjs.org/@types/estree/-/estree-1.0.8.tgz"

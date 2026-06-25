@@ -1,0 +1,18 @@
+[
+  { "main_category_id": "1", "name": "Current Assets", "code": "0101" },
+  { "main_category_id": "1", "name": "Non-Current Assets", "code": "0102" },
+  { "main_category_id": "2", "name": "Current Liabilities", "code": "0201" },
+  { "main_category_id": "2", "name": "Non-Current Liabilities", "code": "0202" },
+  { "main_category_id": "3", "name": "Share Capital", "code": "0301" },
+  { "main_category_id": "3", "name": "Retained Earnings", "code": "0302" },
+  { "main_category_id": "3", "name": "Other Reserves", "code": "0303" },
+  { "main_category_id": "4", "name": "Income", "code": "0401" },
+  { "main_category_id": "4", "name": "Other Income", "code": "0402" },
+  { "main_category_id": "5", "name": "Cost of Goods Sold", "code": "0501" },
+  { "main_category_id": "5", "name": "Operating Expenses", "code": "0502" },
+  { "main_category_id": "5", "name": "Finance Costs", "code": "0503" },
+  { "main_category_id": "5", "name": "Tax Expenses", "code": "0504" },
+  { "main_category_id": "5", "name": "Other Expenses", "code": "0505" },
+  { "main_category_id": "6", "name": "Inter Branch", "code": "0601" },
+  { "main_category_id": "7", "name": "pnl", "code": "0701" }
+]
